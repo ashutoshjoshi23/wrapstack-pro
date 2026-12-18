@@ -1,0 +1,3538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WrapStack Pro — 2026 Tech &amp; GitHub Wrapped Video Studio</title>
+  <meta name="description" content="Turn your 2026 Tech Achievements & GitHub Stats into a viral 9:16 Spotify Wrapped style video with Dev DNA Reveal." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322ff66'/%3E%3Cstop offset='50%25' stop-color='%2300f0ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307090f'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M14 21 L22 45 L32 25 L42 45 L50 21' fill='none' stroke='url(%23g)' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='15' r='4' fill='%2322ff66'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;700;800;900&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070b;
+      --panel: #0d0f17;
+      --panel-2: #141724;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f5f7fb;
+      --muted: #8a93a8;
+      --green: #22ff66;
+      --cyan: #00f0ff;
+      --purple: #a855f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      height: 60px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 11, 17, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #0a0d16;
+      border: 1.5px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--green);
+      box-shadow: 0 0 14px rgba(34, 255, 102, 0.35);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .chip-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .studio {
+      flex: 1;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .editor {
+      min-width: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .viral-import-box {
+      background: linear-gradient(135deg, rgba(34,255,102,0.06), rgba(0,240,255,0.06));
+      border: 1px solid rgba(0, 240, 255, 0.24);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gh-row { display: flex; gap: 8px; }
+    .gh-btn {
+      background: linear-gradient(135deg, var(--green), #00e5ff);
+      color: #030605;
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .gh-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .gh-profile-card {
+      display: none;
+      background: #090c14;
+      border: 1px solid rgba(34, 255, 102, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      gap: 12px;
+      flex-direction: column;
+    }
+    .gh-profile-card.show { display: flex; }
+
+    .gh-profile-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .gh-profile-top img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .gh-profile-meta { flex: 1; min-width: 0; }
+    .gh-profile-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gh-profile-sub {
+      font-size: 11.5px;
+      color: var(--cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gh-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .gh-stat-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .gh-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 13px; color: var(--green); }
+    .gh-stat-lbl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
+
+    .gh-projects-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .gh-proj-pill {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      min-width: 0;
+    }
+    .gh-proj-lbl { font-size: 9.5px; font-weight: 800; color: var(--cyan); text-transform: uppercase; margin-bottom: 2px; }
+    .gh-proj-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .preset-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .preset-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .preset-pill:hover { border-color: var(--green); color: var(--green); }
+
+    .templates {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tpl-btn {
+      min-width: 0;
+      background: var(--panel-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+    .tpl-btn:hover { border-color: rgba(255, 255, 255, 0.32); transform: translateY(-1px); }
+    .tpl-btn.active {
+      border-color: var(--green);
+      background: rgba(34, 255, 102, 0.09);
+      box-shadow: 0 0 18px rgba(34, 255, 102, 0.14);
+    }
+    .tpl-swatch { height: 5px; border-radius: 99px; margin-bottom: 7px; }
+    .tpl-name { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 12.5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tpl-desc { font-size: 10px; color: var(--muted); line-height: 1.25; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      min-width: 0;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    textarea { resize: vertical; min-height: 54px; line-height: 1.38; }
+    input[type="text"]::placeholder, textarea::placeholder { color: #545d73; }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--cyan); }
+
+    .achievements-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .ach-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .ach-top { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+    .ach-num {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--green);
+      min-width: 24px;
+      padding-top: 10px;
+    }
+    .ach-top textarea { background: #0d0f17; flex: 1; }
+
+    .ach-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 32px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tech-tag-hint { font-size: 11px; color: var(--cyan); opacity: 0.9; }
+    .ach-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--cyan); }
+    .mini-btn.active { border-color: var(--green); color: var(--green); background: rgba(34,255,102,0.1); }
+    .mini-btn.del:hover { border-color: #ff4d6d; color: #ff4d6d; }
+
+    .img-align-panel {
+      margin-left: 32px;
+      background: #0b0d14;
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .align-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .align-sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .slider-mini { display: flex; flex-direction: column; gap: 3px; font-size: 10px; color: var(--muted); }
+    .slider-mini input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+    .add-ach-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px;
+      border-radius: 11px;
+      border: 1.5px dashed rgba(34, 255, 102, 0.4);
+      background: rgba(34, 255, 102, 0.05);
+      color: var(--green);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .add-ach-btn:hover { background: rgba(34, 255, 102, 0.12); }
+
+    /* Music Section */
+    .music-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .music-tab {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .music-tab.active {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .selected-song-banner {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(34,255,102,0.12), rgba(0,240,255,0.08));
+      border: 1px solid rgba(34, 255, 102, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .selected-song-banner.show { display: flex; }
+    .selected-song-banner img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .selected-song-info { flex: 1; min-width: 0; }
+    .selected-song-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); }
+    .selected-song-title { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .selected-song-artist { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .search-bar-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-btn {
+      background: linear-gradient(135deg, var(--cyan), #3b82f6);
+      color: #04070d;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .itunes-status {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--panel-2);
+      border-radius: 12px;
+    }
+    .itunes-status.show { display: flex; }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.15);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .itunes-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .song-card {
+      min-width: 0;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .song-card.selected { border-color: var(--green); background: rgba(34, 255, 102, 0.08); }
+
+    .song-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .song-top img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .song-meta { flex: 1; min-width: 0; }
+    .song-title { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .song-artist { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .song-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+
+    .song-play-btn {
+      flex: 1;
+      min-width: 0;
+      background: rgba(0, 240, 255, 0.09);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      color: var(--cyan);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .song-play-btn.playing { background: rgba(0, 240, 255, 0.22); border-color: var(--cyan); }
+
+    .select-song-btn {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .song-card.selected .select-song-btn { background: var(--green); color: #030605; border-color: var(--green); }
+
+    .upload-music-box {
+      background: var(--panel-2);
+      border: 1.5px dashed rgba(0, 240, 255, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .export-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      height: 39px;
+    }
+    .toggle-box input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+
+    /* Signature Dev DNA Card */
+    .dna-live-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: min(100%, 350px);
+      background: linear-gradient(90deg, rgba(168,85,247,0.14), rgba(0,240,255,0.12));
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+    .dna-title { font-family: 'Outfit', sans-serif; font-weight: 800; color: #e9d5ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dna-score { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--green); flex-shrink: 0; }
+
+    /* Instagram-Style Waveform Trimmer Modal */
+    .trim-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 8, 0.82);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 120;
+    }
+    .trim-modal-backdrop.show { display: flex; }
+
+    .trim-modal {
+      width: min(100%, 520px);
+      background: #10131e;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .trim-header { display: flex; align-items: center; gap: 12px; }
+    .trim-header img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .trim-meta { flex: 1; min-width: 0; }
+    .trim-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trim-artist { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .trim-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #080a10;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .wave-box {
+      position: relative;
+      background: #07090f;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px;
+      user-select: none;
+    }
+
+    canvas#trimWaveCanvas {
+      width: 100%;
+      height: 104px;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas#trimWaveCanvas:active { cursor: grabbing; }
+
+    .trim-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .trim-actions { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+
+    /* Right Preview Column */
+    .preview-col {
+      min-width: 0;
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .canvas-shell {
+      position: relative;
+      width: min(100%, 350px);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      background: #050608;
+    }
+
+    canvas#previewCanvas { width: 100%; height: 100%; display: block; }
+
+    .progress-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 6, 10, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      z-index: 10;
+    }
+    .progress-overlay.show { display: flex; }
+
+    .progress-bar-wrap {
+      width: 82%;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--cyan)); }
+
+    .scrubber-box {
+      width: min(100%, 350px);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .play-btn, .mute-preview-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--green);
+      color: #030504;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    .mute-preview-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .mute-preview-btn.active { border-color: var(--cyan); color: var(--cyan); }
+
+    input[type="range"]#timelineSlider { flex: 1; min-width: 0; accent-color: var(--cyan); cursor: pointer; }
+    .time-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .actions {
+      width: min(100%, 350px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--green), #00e5ff);
+      color: #030605;
+      font-size: 15px;
+      box-shadow: 0 8px 28px rgba(34, 255, 102, 0.25);
+    }
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.3); }
+
+    /* Creator Footer */
+    .creator-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(9, 11, 17, 0.92);
+      padding: 18px 24px;
+      margin-top: 24px;
+    }
+    .creator-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .creator-credit {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .creator-credit span { color: var(--green); }
+    .creator-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+    }
+    .social-link:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10141f;
+      border: 1px solid var(--green);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 150;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 350px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1020px) {
+      .studio { grid-template-columns: 1fr; padding: 14px; }
+      .preview-col { position: static; order: -1; }
+      .templates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .itunes-results, .grid-2, .export-options, .align-sliders, .trim-sliders, .gh-projects-row { grid-template-columns: 1fr; }
+      .gh-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .creator-footer-inner { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <span class="brand-logo">W</span>
+      <span>WRAPSTACK PRO</span>
+    </div>
+    <div class="nav-right">
+      <button class="chip-btn" id="shareLinkBtn">🔗 Copy Share Link</button>
+      <button class="chip-btn" id="clearBtn">Clear All</button>
+    </div>
+  </nav>
+
+  <audio id="sharedAudioPlayer" preload="auto"></audio>
+
+  <main class="studio">
+    <section class="editor">
+      <!-- Dynamic GitHub Account Showcase -->
+      <div class="viral-import-box">
+        <div class="section-head" style="margin-bottom:0;">
+          <div class="section-title" style="color:var(--cyan);">⚡ Connect Any GitHub Account (Avatar, Projects, Stack &amp; Commits)</div>
+        </div>
+        <div class="gh-row">
+          <input type="text" id="githubUserInput" placeholder="Enter any GitHub username or URL (e.g. username or https://github.com/username)" />
+          <button class="gh-btn" id="fetchGithubBtn">⚡ Fetch GitHub</button>
+        </div>
+
+        <div class="gh-profile-card" id="ghProfileCard">
+          <div class="gh-profile-top">
+            <img id="ghAvatarPreview" src="" alt="GitHub Avatar" />
+            <div class="gh-profile-meta">
+              <div class="gh-profile-name" id="ghDisplayName">GitHub User</div>
+              <div class="gh-profile-sub" id="ghSubInfo">@username • Coding since 2022</div>
+            </div>
+            <button class="mini-btn del" id="disconnectGhBtn">Disconnect</button>
+          </div>
+          <div class="gh-stats-grid">
+            <div class="gh-stat-pill"><div class="gh-stat-val" id="ghReposVal">0</div><div class="gh-stat-lbl">Repos</div></div>
+            <div class="gh-stat-pill"><div class="gh-stat-val" id="ghStarsVal">0</div><div class="gh-stat-lbl">Stars</div></div>
+            <div class="gh-stat-pill"><div class="gh-stat-val" id="ghFollowersVal">0</div><div class="gh-stat-lbl">Followers</div></div>
+            <div class="gh-stat-pill"><div class="gh-stat-val" id="ghLangVal">CODE</div><div class="gh-stat-lbl">Top Stack</div></div>
+          </div>
+          <div class="gh-projects-row">
+            <div class="gh-proj-pill">
+              <div class="gh-proj-lbl">🏆 Best Project</div>
+              <div class="gh-proj-name" id="ghBestRepoName">-</div>
+            </div>
+            <div class="gh-proj-pill">
+              <div class="gh-proj-lbl">🚀 Latest Project</div>
+              <div class="gh-proj-name" id="ghLatestRepoName">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preset-pills">
+          <span style="font-size:11px; color:var(--muted);">Quick Starters:</span>
+          <button class="preset-pill" data-preset="ai">🤖 AI Builder</button>
+          <button class="preset-pill" data-preset="sec">🛡️ Cybersec</button>
+          <button class="preset-pill" data-preset="student">🎓 Student / Coder</button>
+          <button class="preset-pill" data-preset="founder">🚀 Indie Founder</button>
+        </div>
+      </div>
+
+      <!-- 1. 5 Templates -->
+      <div>
+        <div class="section-head">
+          <div class="section-title">1. Choose Style Template (5 Unique Layouts)</div>
+        </div>
+        <div class="templates" id="templateList">
+          <button class="tpl-btn active" data-tpl="wrapped">
+            <div class="tpl-swatch" style="background: linear-gradient(90deg, #22ff66, #a855f7, #00f0ff);"></div>
+            <div class="tpl-name">Wrapped Wave</div>
+            <div class="tpl-desc">Slanted fluid ribbons</div>
+          </button>
+          <button class="tpl-btn" data-tpl="bento">
+            <div class="tpl-swatch" style="background: linear-gradient(90deg, #f5c451, #60a5fa, #27272a);"></div>
+            <div class="tpl-name">Apple Bento</div>
+            <div class="tpl-desc">Keynote grid tiles</div>
+          </button>
+          <button class="tpl-btn" data-tpl="cyber">
+            <div class="tpl-swatch" style="background: linear-gradient(90deg, #00ff88, #052e16, #ffb703);"></div>
+            <div class="tpl-name">Cyber Matrix</div>
+            <div class="tpl-desc">Terminal &amp; rain HUD</div>
+          </button>
+          <button class="tpl-btn" data-tpl="editorial">
+            <div class="tpl-swatch" style="background: linear-gradient(90deg, #f4efe6, #111111, #ff3b30);"></div>
+            <div class="tpl-name">Swiss Poster</div>
+            <div class="tpl-desc">Bold cream editorial</div>
+          </button>
+          <button class="tpl-btn" data-tpl="spatial">
+            <div class="tpl-swatch" style="background: linear-gradient(90deg, #ff2e93, #38bdf8, #7c3aed);"></div>
+            <div class="tpl-name">3D Spatial</div>
+            <div class="tpl-desc">Horizon grid &amp; holo</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Intro / Outro -->
+      <div>
+        <div class="section-head">
+          <div class="section-title">2. Intro &amp; Outro Details</div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Year / Top Tag</label>
+            <input type="text" id="eyebrowInput" value="" placeholder="e.g. 2026 TECH WRAPPED" maxlength="32" />
+          </div>
+          <div class="field">
+            <label>Handle / Watermark</label>
+            <input type="text" id="handleInput" value="" placeholder="e.g. @YOURHANDLE" maxlength="28" />
+          </div>
+          <div class="field">
+            <label>Intro Headline Line 1</label>
+            <input type="text" id="title1Input" value="" placeholder="e.g. 2026: QUIET GRIND." maxlength="30" />
+          </div>
+          <div class="field">
+            <label>Intro Headline Line 2</label>
+            <input type="text" id="title2Input" value="" placeholder="e.g. LOUD RESULTS." maxlength="30" />
+          </div>
+        </div>
+        <div class="field" style="margin-top: 12px;">
+          <label>Outro Closing Line</label>
+          <input type="text" id="footerInput" value="" placeholder="e.g. BUILT IN SILENCE. ONTO 2027." maxlength="44" />
+        </div>
+      </div>
+
+      <!-- 3. Achievements -->
+      <div>
+        <div class="section-head">
+          <div class="section-title">3. Achievements (Press Enter Inside Box for Bullet Points!)</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="mini-btn active" id="switchPointStyleBtn" title="Changes automatically on page refresh, or click to cycle">🎲 Point Style: Bullets</button>
+            <span id="achCountLabel" style="font-size: 11px; color: var(--green); font-weight: 700;">3 Slides</span>
+          </div>
+        </div>
+        <div class="achievements-list" id="achievementsList"></div>
+        <button class="add-ach-btn" id="addAchBtn">+ Add Another Achievement Slide</button>
+      </div>
+
+      <!-- 4. Music -->
+      <div>
+        <div class="section-head">
+          <div class="section-title">4. Background Music (Tap Song to Cut Like Instagram!)</div>
+        </div>
+
+        <div class="selected-song-banner" id="selectedSongBanner">
+          <img id="selCover" src="" alt="Selected cover" />
+          <div class="selected-song-info">
+            <div class="selected-song-label" id="selTrimBadge">✓ Selected Song</div>
+            <div class="selected-song-title" id="selTitle"></div>
+            <div class="selected-song-artist" id="selArtist"></div>
+          </div>
+          <button class="mini-btn active" id="openTrimBtn">✂ Trim Cut</button>
+          <button class="mini-btn del" id="clearSongBtn">Remove</button>
+        </div>
+
+        <div class="music-tabs">
+          <button class="music-tab active" data-mtab="itunes">🎵 Search Songs (iTunes)</button>
+          <button class="music-tab" data-mtab="upload">📁 Upload Full MP3</button>
+          <button class="music-tab" data-mtab="synth">🎹 Built-in Synth Beat</button>
+          <button class="music-tab" data-mtab="none">🔇 Mute</button>
+        </div>
+
+        <div id="mtab-itunes">
+          <div class="search-bar-row">
+            <input type="text" id="itunesQuery" placeholder="Search Hindi, Punjabi, English songs (e.g. Dhurandhar, Arijit, Starboy)..." />
+            <button class="search-btn" id="itunesSearchBtn">Search</button>
+          </div>
+          <div class="itunes-status" id="itunesStatus">
+            <div class="spinner" id="itunesSpinner" style="display:none;"></div>
+            <span id="itunesStatusMsg">Search any song, tap Preview for instant play, or Select to cut exact part!</span>
+          </div>
+          <div class="itunes-results" id="itunesResults"></div>
+        </div>
+
+        <div id="mtab-upload" style="display:none;">
+          <div class="upload-music-box">
+            <div style="font-size: 12px; color: var(--muted);">
+              Upload any full MP3, M4A, or WAV song — <b>100% embedded into your video</b> &amp; cut any part (0:00 to end) with the waveform trimmer!
+            </div>
+            <input type="file" id="musicUploadInput" accept="audio/*" style="font-size: 12px;" />
+          </div>
+        </div>
+
+        <div id="mtab-synth" style="display:none; font-size:12px; color:var(--muted); background:var(--panel-2); padding:12px; border-radius:10px;">
+          🎹 Built-in 128 BPM Synthwave bassline will automatically generate and mix into your video export.
+        </div>
+
+        <div id="mtab-none" style="display:none; font-size:12px; color:var(--muted); background:var(--panel-2); padding:12px; border-radius:10px;">
+          🔇 Video will export cleanly without audio (ideal if adding trending audio directly inside Instagram Reels / Shorts).
+        </div>
+      </div>
+
+      <!-- 5. Duration & Export -->
+      <div>
+        <div class="section-head">
+          <div class="section-title">5. Duration, Clarity &amp; Export</div>
+        </div>
+        <div class="export-options">
+          <div class="field">
+            <label>Video Duration</label>
+            <select id="durSelect">
+              <option value="15000">15 Seconds</option>
+              <option value="30000" selected>30 Seconds</option>
+              <option value="45000">45 Seconds</option>
+              <option value="60000">1 Minute (60s)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Clarity &amp; Resolution</label>
+            <select id="resSelect">
+              <option value="1080x1920@18000000">1080×1920 Ultra Crisp (18 Mbps)</option>
+              <option value="1080x1920@12000000">1080×1920 Balanced (12 Mbps)</option>
+              <option value="720x1280@10000000">720×1280 Fast (10 Mbps)</option>
+            </select>
+          </div>
+          <label class="toggle-box" title="Show tiny WrapStack badge in video footer">
+            <span>Site Watermark</span>
+            <input type="checkbox" id="watermarkToggle" checked />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Preview -->
+    <aside class="preview-col">
+      <!-- Dynamic Signature Feature Live Strip -->
+      <div class="dna-live-strip" title="Calculated dynamically from your real stats & revealed on Outro Slide!">
+        <span class="dna-title" id="dnaStripTitle">🧬 2026 DEV DNA: AWAITING STATS</span>
+        <span class="dna-score" id="dnaStripScore">--/100</span>
+      </div>
+
+      <div class="canvas-shell">
+        <canvas id="previewCanvas" width="720" height="1280"></canvas>
+        <div class="progress-overlay" id="progressOverlay">
+          <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 18px;">Exporting Crisp Video...</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <div id="progressText" style="font-size: 12.5px; color: #8b93a7;">0% — Keep this tab active</div>
+        </div>
+      </div>
+
+      <div class="scrubber-box">
+        <button class="play-btn" id="playPauseBtn" title="Play / Pause">⏸</button>
+        <button class="mute-preview-btn" id="syncMusicBtn" title="Listen to Selected Song Cut with Preview">🔇</button>
+        <input type="range" id="timelineSlider" min="0" max="1000" value="0" />
+        <span class="time-label" id="timeLabel">0.0s / 30s</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="downloadVideoBtn">⬇ Download Crisp 9:16 Video</button>
+        <button class="btn btn-secondary" id="downloadPngBtn">🖼 Save PNG</button>
+        <button class="btn btn-secondary" id="copyCaptionBtn">📋 Copy Post Caption</button>
+      </div>
+
+      <p class="hint" id="exportNote">
+        Dev DNA &amp; Grind Score adapt strictly to your real GitHub stats &amp; achievements. Share Link works natively on Netlify via URL encoding!
+      </p>
+    </aside>
+  </main>
+
+  <!-- Creator Connect Footer -->
+  <footer class="creator-footer">
+    <div class="creator-footer-inner">
+      <div class="creator-credit">
+        ⚡ BUILT BY <span>ASHUTOSH JOSHI</span> • PUNE, MAHARASHTRA, INDIA
+      </div>
+      <div class="creator-links">
+        <a class="social-link" href="https://github.com/ashutoshjoshi23" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/ashutosh-joshi23/" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Instagram-Style Audio Waveform Trimmer Modal -->
+  <div class="trim-modal-backdrop" id="trimModal">
+    <div class="trim-modal">
+      <div class="trim-header">
+        <img id="trimCover" src="" alt="Cover" />
+        <div class="trim-meta">
+          <div class="trim-title" id="trimTitle">Song Title</div>
+          <div class="trim-artist" id="trimArtist">Artist Name</div>
+        </div>
+        <button class="mini-btn del" id="trimCloseBtn">✕</button>
+      </div>
+
+      <div class="trim-badge-row">
+        <span>FROM: <b id="trimStartLabel" style="color:var(--green);">0:00</b></span>
+        <span id="trimDurLabel" style="color:var(--cyan);">15.0s loop</span>
+        <span>TO: <b id="trimEndLabel" style="color:var(--green);">0:15</b></span>
+      </div>
+
+      <div class="wave-box">
+        <canvas id="trimWaveCanvas" width="560" height="120"></canvas>
+        <div style="font-size:10.5px; color:var(--muted); text-align:center; margin-top:6px;">
+          👆 Drag the green edges or slide the box left/right to pick your exact part!
+        </div>
+      </div>
+
+      <div class="trim-sliders">
+        <label class="slider-mini">
+          <span>Start From (<b id="trimStartVal">0:00</b>)</span>
+          <input type="range" id="trimStartRange" min="0" max="27" step="0.5" value="0" />
+        </label>
+        <label class="slider-mini">
+          <span>End At (<b id="trimEndVal">0:30</b>)</span>
+          <input type="range" id="trimEndRange" min="3" max="30" step="0.5" value="30" />
+        </label>
+      </div>
+
+      <div class="trim-actions">
+        <button class="btn btn-secondary" id="trimPlayBtn">⏸ Playing Cut</button>
+        <button class="btn btn-primary" style="grid-column:auto;" id="trimConfirmBtn">✓ Done — Use This Cut</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FALLBACK_COVER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#141724"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="32" fill="#22ff66">🎵</text></svg>');
+
+    const POINT_STYLES = [
+      { id: 'numbered', label: '1. 2. 3. Numbers' },
+      { id: 'bullet',   label: '● Neon Bullets' },
+      { id: 'arrow',    label: '▸ Cyber Arrows' },
+      { id: 'diamond',  label: '◆ Diamonds' },
+      { id: 'check',    label: '✓ Checkpoints' }
+    ];
+    let pointStyleIdx = Math.floor(Math.random() * POINT_STYLES.length);
+
+    const state = {
+      template: 'wrapped',
+      eyebrow: '',
+      handle: '',
+      title1: '',
+      title2: '',
+      footer: '',
+      showWatermark: true,
+      achievements: [
+        { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+        { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+        { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 }
+      ],
+      github: null,
+      musicMode: 'itunes',
+      selectedItunesSong: null,
+      uploadedAudioBuffer: null,
+      uploadedAudioFileName: '',
+      uploadedAudioUrl: '',
+      musicTrimStart: 0,
+      musicTrimEnd: 30,
+      musicTotalDur: 30
+    };
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2900);
+    }
+
+    const fmtTime = (sec) => {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' + r : r}`;
+    };
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const easeOutExpo = (x) => (x >= 1 ? 1 : x <= 0 ? 0 : 1 - Math.pow(2, -10 * x));
+    const easeOutBack = (x) => {
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function wrapLines(ctx, text, maxWidth) {
+      const words = (text || '').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return [''];
+      const lines = [];
+      let cur = '';
+
+      const pushWord = (word) => {
+        if (ctx.measureText(word).width <= maxWidth) {
+          if (!cur) { cur = word; return; }
+          const test = cur + ' ' + word;
+          if (ctx.measureText(test).width <= maxWidth) cur = test;
+          else { lines.push(cur); cur = word; }
+        } else {
+          if (cur) { lines.push(cur); cur = ''; }
+          let chunk = '';
+          for (const ch of word) {
+            if (ctx.measureText(chunk + ch).width <= maxWidth) chunk += ch;
+            else { if (chunk) lines.push(chunk); chunk = ch; }
+          }
+          cur = chunk;
+        }
+      };
+
+      words.forEach(pushWord);
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    const isMetricToken = (w) => /^([#₹$€★]?\d[\d,.]*[%xXkKmMbB+]*(\/\d[\d,.]*[+%]*)?|#\d+|AIR|1ST|2ND|3RD|TOP|★)$/i.test(w.replace(/[(),:—–-]/g, ''));
+
+    function drawHighlightedLine(ctx, line, x, y, baseColor, accentColor) {
+      const words = line.split(' ');
+      let curX = x;
+      words.forEach((word, wi) => {
+        ctx.fillStyle = isMetricToken(word) ? accentColor : baseColor;
+        const chunk = word + (wi < words.length - 1 ? ' ' : '');
+        ctx.fillText(chunk, curX, y);
+        curX += ctx.measureText(chunk).width;
+      });
+    }
+
+    function splitIntoPoints(rawText) {
+      const raw = (rawText || '').trim();
+      if (!raw) return ['HIGHLIGHT CAPTURED'];
+      let pts = raw.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+      if (pts.length === 1 && pts[0].includes('•')) {
+        pts = pts[0].split('•').map((s) => s.trim()).filter(Boolean);
+      }
+      return pts.slice(0, 4);
+    }
+
+    function getPointMarker(pointIndex) {
+      const mode = POINT_STYLES[pointStyleIdx].id;
+      if (mode === 'numbered') return `${pointIndex + 1}.`;
+      if (mode === 'bullet')   return '●';
+      if (mode === 'arrow')    return '▸';
+      if (mode === 'diamond')  return '◆';
+      return '✓';
+    }
+
+    function drawPointsInsideBox(ctx, rawText, boxX, boxY, boxW, boxH, fontWeight, fontName, baseColor, accentColor, u) {
+      const points = splitIntoPoints(rawText.toUpperCase());
+      const markerGap = 16 * u;
+      let fs = (points.length >= 3 ? 38 : (points.length === 2 ? 44 : 50)) * u;
+      const minFs = 20 * u;
+
+      let layout = null;
+      while (fs >= minFs) {
+        ctx.font = `${fontWeight} ${fs}px "${fontName}", sans-serif`;
+        const lineH = fs * 1.24;
+        const pointGap = fs * 0.42;
+        const markerW = Math.max(ctx.measureText('4.').width, ctx.measureText('◆').width) + markerGap;
+        const textMaxW = Math.max(80 * u, boxW - markerW);
+
+        let totalH = 0;
+        const blocks = points.map((pt, pi) => {
+          const lines = wrapLines(ctx, pt, textMaxW);
+          const blockH = lines.length * lineH;
+          totalH += blockH + (pi < points.length - 1 ? pointGap : 0);
+          return { marker: getPointMarker(pi), lines, blockH };
+        });
+
+        if (totalH <= boxH || fs <= minFs) {
+          layout = { fs, lineH, pointGap, markerW, totalH, blocks };
+          break;
+        }
+        fs -= 2 * u;
+      }
+
+      ctx.font = `${fontWeight} ${layout.fs}px "${fontName}", sans-serif`;
+      ctx.textBaseline = 'top';
+      let curY = boxY + Math.max(0, (boxH - layout.totalH) / 2);
+
+      layout.blocks.forEach((blk) => {
+        ctx.fillStyle = accentColor;
+        ctx.fillText(blk.marker, boxX, curY);
+        blk.lines.forEach((ln, li) => {
+          drawHighlightedLine(ctx, ln, boxX + layout.markerW, curY + li * layout.lineH, baseColor, accentColor);
+        });
+        curY += blk.blockH + layout.pointGap;
+      });
+      ctx.textBaseline = 'middle';
+    }
+
+    // ---------- Strict Merit-Based 2026 Dev DNA & Grind Score ("Auukat ke hisaab se!") ----------
+    function computeDevArchetype(data) {
+      if (data.isPlaceholderMode) {
+        return { title: 'AWAITING STATS', badge: 'ENTER YOUR WINS', grindScore: null, tier: 'UNRANKED' };
+      }
+
+      const rawText = data.achs.map((a) => a.text).join(' ').toLowerCase();
+      const ghLangs = state.github ? state.github.langs.join(' ').toLowerCase() : '';
+      const combined = rawText + ' ' + ghLangs;
+
+      // Strict word-boundary checks so "html"/"main" don't falsely trigger AI/ML!
+      const countHits = (re) => (combined.match(re) || []).length;
+      const secScore   = countHits(/\b(security|bug|bounty|ctf|hack|patch|patched|vuln|vulnerability|hall of fame|cyber|cybersec|cve|pentest|appsec|infosec)\b/g) * 3;
+      const aiScore    = countHits(/\b(ai|ml|llm|llms|gpt|neural|kaggle|pytorch|tensorflow|langchain|agent|agents|rag|deep learning|data science|python)\b/g) * 2.5;
+      const cloudScore = countHits(/\b(cloud|azure|aws|gcp|docker|kubernetes|k8s|devops|terraform|linux|ci\/cd|infra)\b/g) * 2.5;
+      const rankScore  = countHits(/\b(rank|air|winner|1st|2nd|3rd|medal|medalist|trophy|award|hackathon|dsa|leetcode|codeforces|top 1%)\b/g) * 2.5;
+      const ossScore   = countHits(/\b(open source|stars|forks|commits|prs|pull requests|repos|repositories)\b/g) * 2 + (state.github && state.github.stars >= 20 ? 4 : 0);
+      const prodScore  = countHits(/\b(saas|users|revenue|startup|founder|product|app|apps|shipped|deployed|clients)\b/g) * 2.5;
+      const polyScore  = state.github && state.github.langs.length >= 3 ? 4 : 0;
+
+      const archetypes = [
+        { v: secScore,   title: 'SHADOW SENTINEL',        badge: 'CYBER DEFENDER' },
+        { v: aiScore,    title: 'NEURAL ARCHITECT',       badge: 'AI / DATA BUILDER' },
+        { v: cloudScore, title: 'CLOUD TITAN',            badge: 'INFRA ENGINEER' },
+        { v: rankScore,  title: 'ARENA CONQUEROR',        badge: 'COMPETITIVE ELITE' },
+        { v: prodScore,  title: 'PRODUCT ALCHEMIST',      badge: 'SAAS / APP FOUNDER' },
+        { v: ossScore,   title: 'OPEN SOURCE FORGEMASTER',badge: 'CODE CONTRIBUTOR' },
+        { v: polyScore,  title: 'POLYGLOT WIZARD',        badge: 'MULTI-STACK DEV' }
+      ].sort((a, b) => b.v - a.v);
+
+      // Compute Merit Grind Score (15 to 99 strictly earned!)
+      let score = 18;
+      const realFilledCount = state.achievements.filter((a) => a.text.trim().length > 0 || a.img).length;
+      score += Math.min(24, realFilledCount * 4);
+      const photoCount = state.achievements.filter((a) => Boolean(a.img)).length;
+      score += Math.min(8, photoCount * 3);
+
+      // Quantified big impact bonus from text (1000+, 10k+, 100k+, Hall of Fame, Winner, Certified)
+      const impactMatches = countHits(/\b(\d{4,}|\d+k\+?|\d+m\+?|hall of fame|winner|medalist|certified|az-104|aws|rank|air)\b/gi);
+      score += Math.min(20, impactMatches * 4);
+
+      if (state.github) {
+        const g = state.github;
+        score += Math.min(10, Math.round(g.repos * 0.45));
+        score += Math.min(8, (g.activeThisYear || 0) * 1.2);
+        score += g.stars >= 500 ? 15 : g.stars >= 100 ? 12 : g.stars >= 25 ? 9 : g.stars >= 5 ? 5 : g.stars > 0 ? 2 : 0;
+        score += Math.min(5, Math.round(Math.log2(g.followers + 1) * 0.9));
+        score += Math.min(4, Math.floor((g.recentCommits || 0) / 5));
+      }
+
+      const grindScore = Math.max(22, Math.min(99, Math.round(score)));
+      let chosen = archetypes[0].v > 0 ? archetypes[0] : { title: 'RISING CODEBUILDER', badge: 'CONSISTENT GRIND' };
+      if (grindScore < 45 && archetypes[0].v <= 3) {
+        chosen = { title: 'RISING CODEBUILDER', badge: 'EARLY MOMENTUM' };
+      }
+
+      const tier = grindScore >= 90 ? 'MYTHIC TOP 1%' : (grindScore >= 75 ? 'ELITE BUILDER' : (grindScore >= 55 ? 'SOLID GRINDER' : 'RISING DEV'));
+      return { ...chosen, grindScore, tier };
+    }
+
+    function updateDnaStrip() {
+      const data = getActiveData();
+      const dna = computeDevArchetype(data);
+      if (dna.grindScore === null) {
+        document.getElementById('dnaStripTitle').textContent = '🧬 2026 DEV DNA: AWAITING STATS';
+        document.getElementById('dnaStripScore').textContent = '--/100';
+      } else {
+        document.getElementById('dnaStripTitle').textContent = `🧬 ${dna.title}`;
+        document.getElementById('dnaStripScore').textContent = `${dna.tier} • ${dna.grindScore}/100`;
+      }
+    }
+
+    function drawRadialGlow(ctx, cx, cy, r, rgbaPrefix, alpha) {
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, `${rgbaPrefix}${alpha})`);
+      g.addColorStop(1, `${rgbaPrefix}0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function detectTechCategory(text) {
+      const s = (text || '').toLowerCase();
+      if (/(github|repo|open source|contribution|commit|fork|push)/.test(s)) return 'github';
+      if (/(security|bug|ctf|hack|patch|vuln|hall of fame|cyber|auth|cve|pentest|protect)/.test(s)) return 'security';
+      if (/\b(ai|ml|llm|gpt|model|neural|kaggle|agent|rag|deep|data|vision)\b/.test(s)) return 'ai';
+      if (/(cloud|azure|aws|gcp|docker|k8s|kubernetes|devops|server|infra|linux|deploy)/.test(s)) return 'cloud';
+      if (/(rank|air|winner|1st|medal|trophy|award|hackathon|jump|top|growth|users|revenue|stars|best project|followers)/.test(s)) return 'trophy';
+      return 'code';
+    }
+
+    function drawAlignedImageInBox(ctx, ach, bx, by, bw, bh, radius, borderColor, u, bgFill) {
+      ctx.save();
+      drawRoundRect(ctx, bx, by, bw, bh, radius);
+      ctx.fillStyle = bgFill || 'rgba(10,12,18,0.9)';
+      ctx.fill();
+      ctx.clip();
+
+      const img = ach.img;
+      const imgAspect = img.width / img.height;
+      const boxAspect = bw / bh;
+      let baseW, baseH;
+
+      if (ach.fit === 'contain') {
+        if (imgAspect > boxAspect) { baseW = bw; baseH = bw / imgAspect; }
+        else { baseH = bh; baseW = bh * imgAspect; }
+      } else {
+        if (imgAspect > boxAspect) { baseH = bh; baseW = bh * imgAspect; }
+        else { baseW = bw; baseH = bw / imgAspect; }
+      }
+
+      const zoom = ach.zoom || 1;
+      const dw = baseW * zoom;
+      const dh = baseH * zoom;
+      const dx = bx + (bw - dw) / 2 + ((ach.panX || 0) / 100) * (bw * 0.45);
+      const dy = by + (bh - dh) / 2 + ((ach.panY || 0) / 100) * (bh * 0.45);
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.restore();
+
+      ctx.save();
+      drawRoundRect(ctx, bx, by, bw, bh, radius);
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 4 * u;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawTechVector(ctx, category, cx, cy, size, accent1, accent2, localT) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      const pulse = 1 + Math.sin(localT * Math.PI * 4) * 0.032;
+      ctx.scale(pulse, pulse);
+
+      ctx.save();
+      ctx.rotate(localT * Math.PI * 1.4);
+      ctx.strokeStyle = accent2;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = size * 0.01;
+      ctx.setLineDash([size * 0.05, size * 0.035]);
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.46, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      ctx.setLineDash([]);
+
+      if (category === 'github') {
+        const cols = 10, rows = 5;
+        const cell = size * 0.052;
+        const gap = size * 0.016;
+        const totalW = cols * cell + (cols - 1) * gap;
+        const totalH = rows * cell + (rows - 1) * gap;
+
+        drawRoundRect(ctx, -totalW / 2 - size * 0.05, -totalH / 2 - size * 0.05, totalW + size * 0.1, totalH + size * 0.1, size * 0.04);
+        ctx.fillStyle = 'rgba(10, 14, 22, 0.9)';
+        ctx.fill();
+        ctx.strokeStyle = accent1;
+        ctx.lineWidth = size * 0.012;
+        ctx.stroke();
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const wave = Math.sin(localT * 6 + c * 0.6 + r * 0.9);
+            const lvl = ((c * 7 + r * 13) % 4) + (wave > 0.3 ? 1 : 0);
+            ctx.fillStyle = lvl >= 3 ? accent1 : (lvl === 2 ? accent2 : (lvl === 1 ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.07)'));
+            drawRoundRect(ctx, -totalW / 2 + c * (cell + gap), -totalH / 2 + r * (cell + gap), cell, cell, size * 0.01);
+            ctx.fill();
+          }
+        }
+      } else if (category === 'security') {
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.32);
+        ctx.lineTo(size * 0.27, -size * 0.19);
+        ctx.quadraticCurveTo(size * 0.27, size * 0.16, 0, size * 0.35);
+        ctx.quadraticCurveTo(-size * 0.27, size * 0.16, -size * 0.27, -size * 0.19);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(10, 22, 18, 0.85)';
+        ctx.fill();
+        ctx.strokeStyle = accent1;
+        ctx.lineWidth = size * 0.02;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.09, size * 0.02);
+        ctx.lineTo(-size * 0.02, size * 0.1);
+        ctx.lineTo(size * 0.13, -size * 0.08);
+        ctx.strokeStyle = accent2;
+        ctx.lineWidth = size * 0.028;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      } else if (category === 'ai') {
+        const nodes = [];
+        for (let i = 0; i < 8; i++) {
+          const ang = (i / 8) * Math.PI * 2 + localT * 1.8;
+          const r = size * (i % 2 === 0 ? 0.33 : 0.21);
+          nodes.push({ x: Math.cos(ang) * r, y: Math.sin(ang) * r });
+        }
+        ctx.strokeStyle = accent2;
+        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = size * 0.008;
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+        nodes.forEach((n, idx) => {
+          ctx.beginPath(); ctx.arc(n.x, n.y, size * 0.03, 0, Math.PI * 2);
+          ctx.fillStyle = idx % 2 === 0 ? accent1 : accent2; ctx.fill();
+        });
+        ctx.beginPath(); ctx.arc(0, 0, size * 0.09, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff'; ctx.fill();
+      } else if (category === 'cloud') {
+        for (let row = -1; row <= 1; row++) {
+          const bw = size * 0.58, bh = size * 0.13;
+          const y = row * size * 0.17 - bh / 2;
+          drawRoundRect(ctx, -bw / 2, y, bw, bh, size * 0.03);
+          ctx.fillStyle = 'rgba(14, 20, 34, 0.9)'; ctx.fill();
+          ctx.strokeStyle = row === 0 ? accent2 : accent1; ctx.lineWidth = size * 0.014; ctx.stroke();
+          for (let d = 0; d < 3; d++) {
+            ctx.beginPath();
+            ctx.arc(-bw / 2 + size * (0.08 + d * 0.05), y + bh / 2, size * 0.016, 0, Math.PI * 2);
+            ctx.fillStyle = (Math.floor(localT * 8 + d + row) % 2 === 0) ? accent1 : accent2;
+            ctx.fill();
+          }
+        }
+      } else if (category === 'trophy') {
+        [0.16, 0.27, 0.38, 0.56].forEach((bh, idx) => {
+          const w = size * 0.095, h = size * bh;
+          const x = -size * 0.25 + idx * size * 0.14, y = size * 0.27 - h;
+          drawRoundRect(ctx, x, y, w, h, size * 0.02);
+          ctx.fillStyle = idx === 3 ? accent1 : (idx === 2 ? accent2 : 'rgba(150,160,180,0.45)');
+          ctx.fill();
+        });
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.26, size * 0.14);
+        ctx.quadraticCurveTo(0, size * 0.04, size * 0.26, -size * 0.28);
+        ctx.strokeStyle = accent1; ctx.lineWidth = size * 0.02; ctx.stroke();
+      } else {
+        const w = size * 0.68, h = size * 0.46;
+        drawRoundRect(ctx, -w / 2, -h / 2, w, h, size * 0.04);
+        ctx.fillStyle = 'rgba(12, 16, 26, 0.94)'; ctx.fill();
+        ctx.strokeStyle = accent2; ctx.lineWidth = size * 0.015; ctx.stroke();
+        [0.44, 0.3, 0.52, 0.26].forEach((lw, i) => {
+          const animW = size * lw * (0.72 + 0.28 * Math.sin(localT * 6 + i));
+          drawRoundRect(ctx, -w / 2 + size * 0.07, -h / 2 + size * (0.12 + i * 0.08), animW, size * 0.028, size * 0.01);
+          ctx.fillStyle = i % 2 === 0 ? accent1 : accent2; ctx.fill();
+        });
+      }
+      ctx.restore();
+    }
+
+    function drawCircularAvatar(ctx, img, cx, cy, r, ringColor, u) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 4 * u, 0, Math.PI * 2);
+      ctx.strokeStyle = ringColor;
+      ctx.lineWidth = 6 * u;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function getActiveData() {
+      const filled = state.achievements.filter((a) => a.text.trim().length > 0 || a.img);
+      const isPlaceholderMode = !state.github && filled.length === 0 && !state.title1.trim() && !state.title2.trim() && !state.footer.trim();
+
+      const achs = filled.length > 0
+        ? filled
+        : [
+            { text: 'ADD YOUR 2026 ACHIEVEMENTS\nOR CONNECT ANY GITHUB PROFILE', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+            { text: 'USE BULLET OR NUMBERED POINTS\nNUMBERS LIKE 100K+ AUTO-GLOW', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+            { text: 'SELECT ANY SONG & TRIM LIKE INSTA\nREVEAL YOUR 2026 DEV DNA AT END', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 }
+          ];
+
+      return {
+        isPlaceholderMode,
+        eyebrow: (state.eyebrow.trim() || '2026 TECH WRAPPED').toUpperCase(),
+        handle: (state.handle.trim() || '').toUpperCase(),
+        title1: (state.title1.trim() || 'YOUR 2026').toUpperCase(),
+        title2: (state.title2.trim() || 'TECH WRAPPED.').toUpperCase(),
+        footer: (state.footer.trim() || 'ONTO 2027.').toUpperCase(),
+        achs
+      };
+    }
+
+    function buildSlidePlan() {
+      const data = getActiveData();
+      const slides = [{ type: 'intro', weight: 1.2 }];
+      data.achs.forEach((ach, idx) => {
+        slides.push({ type: 'ach', ach, index: idx, totalAch: data.achs.length, weight: 1.4 });
+      });
+      if (data.achs.length >= 2) slides.push({ type: 'summary', weight: 1.25 });
+      slides.push({ type: 'outro', weight: 1.2 });
+
+      const total = slides.reduce((a, b) => a + b.weight, 0);
+      let c = 0;
+      slides.forEach((s) => { s.start = c / total; c += s.weight; s.end = c / total; });
+      return { slides, data };
+    }
+
+    function renderFrame(ctx, W, H, t) {
+      const u = W / 1080;
+      const tpl = state.template;
+      const { slides, data } = buildSlidePlan();
+      const dna = computeDevArchetype(data);
+
+      let curIdx = slides.findIndex((s) => t >= s.start && t <= s.end);
+      if (curIdx === -1) curIdx = slides.length - 1;
+      const slide = slides[curIdx];
+      const localT = clamp01((t - slide.start) / (slide.end - slide.start));
+      const enterP = easeOutExpo(clamp01(localT / 0.22));
+      const exitP = localT > 0.89 ? 1 - clamp01((localT - 0.89) / 0.11) : 1;
+      const slideAlpha = Math.min(enterP, exitP);
+
+      const PAL = {
+        wrapped:   { bg: '#050609', a1: '#22ff66', a2: '#00f0ff', a3: '#a855f7', fg: '#ffffff', card: 'rgba(16,18,28,0.78)', fontT: 'Outfit', fontB: 'Space Grotesk' },
+        bento:     { bg: '#0b0c10', a1: '#f5c451', a2: '#60a5fa', a3: '#a1a1aa', fg: '#ffffff', card: '#161822', fontT: 'Outfit', fontB: 'Space Grotesk' },
+        cyber:     { bg: '#020805', a1: '#00ff88', a2: '#ffb703', a3: '#00d4ff', fg: '#e2fced', card: 'rgba(4,20,12,0.9)', fontT: 'JetBrains Mono', fontB: 'JetBrains Mono' },
+        editorial: { bg: '#f4efe6', a1: '#ff3b30', a2: '#111111', a3: '#ff8a00', fg: '#111111', card: '#ffffff', fontT: 'Syne', fontB: 'Space Grotesk' },
+        spatial:   { bg: '#070412', a1: '#ff2e93', a2: '#38bdf8', a3: '#8b5cf6', fg: '#ffffff', card: 'rgba(20,12,40,0.76)', fontT: 'Outfit', fontB: 'Space Grotesk' }
+      }[tpl];
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = PAL.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (tpl === 'wrapped') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const dx = Math.sin(t * Math.PI * 4) * 90 * u;
+        drawRadialGlow(ctx, 200 * u + dx, 360 * u, 580 * u, 'rgba(34,255,102,', 0.34);
+        drawRadialGlow(ctx, 880 * u - dx, 980 * u, 600 * u, 'rgba(168,85,247,', 0.35);
+        drawRadialGlow(ctx, 420 * u + dx, 1620 * u, 560 * u, 'rgba(0,240,255,', 0.30);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-0.28);
+        for (let r = -3; r <= 3; r++) {
+          ctx.fillStyle = r % 2 === 0 ? 'rgba(34,255,102,0.035)' : 'rgba(168,85,247,0.035)';
+          const offset = Math.sin(t * 6 + r) * 60 * u;
+          ctx.fillRect(-W, r * 240 * u + offset, W * 2, 90 * u);
+        }
+        ctx.restore();
+      } else if (tpl === 'bento') {
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.lineWidth = 2 * u;
+        for (let x = 64 * u; x < W; x += 238 * u) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        drawRadialGlow(ctx, W * 0.8, H * 0.15, 650 * u, 'rgba(96,165,250,', 0.15);
+        drawRadialGlow(ctx, W * 0.2, H * 0.85, 650 * u, 'rgba(245,196,81,', 0.12);
+      } else if (tpl === 'cyber') {
+        ctx.font = `700 ${24 * u}px "JetBrains Mono", monospace`;
+        const cols = 16;
+        const colW = W / cols;
+        for (let c = 0; c < cols; c++) {
+          const speed = 1 + (c % 3) * 0.5;
+          const headY = ((t * speed * 1.8 + c * 0.17) % 1.3) * H;
+          for (let k = 0; k < 8; k++) {
+            const cy = headY - k * 42 * u;
+            if (cy < 0 || cy > H) continue;
+            ctx.fillStyle = k === 0 ? '#a7f3d0' : `rgba(0,255,136,${Math.max(0.03, 0.22 - k * 0.025)})`;
+            const ch = ((c * 13 + k * 7 + Math.floor(t * 16)) % 2 === 0) ? '1' : '0';
+            ctx.fillText(ch, c * colW + 16 * u, cy);
+          }
+        }
+      } else if (tpl === 'editorial') {
+        ctx.strokeStyle = 'rgba(17,17,17,0.12)';
+        ctx.lineWidth = 2 * u;
+        ctx.strokeRect(48 * u, 48 * u, W - 96 * u, H - 96 * u);
+        ctx.beginPath();
+        ctx.moveTo(48 * u, 160 * u); ctx.lineTo(W - 48 * u, 160 * u);
+        ctx.moveTo(48 * u, H - 105 * u); ctx.lineTo(W - 48 * u, H - 105 * u);
+        ctx.stroke();
+      } else if (tpl === 'spatial') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        drawRadialGlow(ctx, W * 0.5, H * 0.35, 620 * u, 'rgba(255,46,147,', 0.28);
+        drawRadialGlow(ctx, W * 0.5, H * 0.72, 620 * u, 'rgba(56,189,248,', 0.28);
+        ctx.restore();
+
+        ctx.save();
+        const horizonY = H * 0.68;
+        ctx.strokeStyle = 'rgba(56,189,248,0.22)';
+        ctx.lineWidth = 2 * u;
+        for (let i = -8; i <= 8; i++) {
+          ctx.beginPath(); ctx.moveTo(W / 2 + i * 40 * u, horizonY); ctx.lineTo(W / 2 + i * 260 * u, H); ctx.stroke();
+        }
+        for (let j = 0; j < 7; j++) {
+          const frac = ((j / 7) + (t * 2) % (1 / 7));
+          const y = horizonY + Math.pow(frac, 1.8) * (H - horizonY);
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      ctx.save();
+      for (let p = 0; p < 14; p++) {
+        const px = ((p * 173 + t * 80 * (p % 2 ? 1 : -1)) % 1080 + 1080) % 1080 * u;
+        const py = ((p * 293 - t * 260) % 1920 + 1920) % 1920 * u;
+        ctx.globalAlpha = 0.25 + 0.25 * Math.sin(t * 12 + p);
+        ctx.fillStyle = p % 2 === 0 ? PAL.a1 : PAL.a2;
+        ctx.beginPath();
+        ctx.arc(px, py, (2.5 + (p % 3)) * u, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      const padX = 64 * u;
+      const barY = tpl === 'editorial' ? 76 * u : 52 * u;
+      const barGap = 12 * u;
+      const totalBarW = W - padX * 2;
+      const segW = (totalBarW - barGap * (slides.length - 1)) / slides.length;
+
+      slides.forEach((s, idx) => {
+        const bx = padX + idx * (segW + barGap);
+        drawRoundRect(ctx, bx, barY, segW, 8 * u, tpl === 'editorial' ? 0 : 4 * u);
+        ctx.fillStyle = tpl === 'editorial' ? 'rgba(17,17,17,0.16)' : 'rgba(255,255,255,0.18)';
+        ctx.fill();
+        const fillRatio = idx < curIdx ? 1 : (idx === curIdx ? localT : 0);
+        if (fillRatio > 0) {
+          drawRoundRect(ctx, bx, barY, Math.max(8 * u, segW * fillRatio), 8 * u, tpl === 'editorial' ? 0 : 4 * u);
+          ctx.fillStyle = PAL.a1;
+          ctx.fill();
+        }
+      });
+
+      ctx.font = `700 ${22 * u}px "${PAL.fontB}", sans-serif`;
+      ctx.fillStyle = tpl === 'editorial' ? '#111111' : 'rgba(255,255,255,0.68)';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tpl === 'cyber' ? `> ${data.eyebrow}` : data.eyebrow, padX, 120 * u);
+
+      if (data.handle) {
+        ctx.textAlign = 'right';
+        ctx.fillStyle = tpl === 'editorial' ? PAL.a1 : PAL.a2;
+        ctx.fillText(data.handle, W - padX, 120 * u);
+        ctx.textAlign = 'left';
+      }
+
+      ctx.save();
+      ctx.globalAlpha = slideAlpha;
+
+      // ---------- 1. INTRO SLIDE ----------
+      if (slide.type === 'intro') {
+        const zoom = 0.93 + 0.07 * enterP;
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-W / 2, -H / 2);
+
+        const gh = state.github;
+
+        if (tpl === 'editorial') {
+          if (gh && gh.avatarImg) {
+            drawCircularAvatar(ctx, gh.avatarImg, padX + 90 * u, 370 * u, 86 * u, '#111111', u);
+            ctx.fillStyle = '#111111';
+            ctx.font = `800 ${32 * u}px "Space Grotesk", sans-serif`;
+            ctx.fillText((gh.name || gh.login).toUpperCase(), padX + 210 * u, 350 * u);
+            ctx.fillStyle = PAL.a1;
+            ctx.font = `700 ${23 * u}px "Space Grotesk", sans-serif`;
+            ctx.fillText(`${gh.repos} REPOS • ★ ${gh.stars} STARS • ${gh.followers} FOLLOWERS`, padX + 210 * u, 396 * u);
+          } else {
+            ctx.fillStyle = PAL.a1;
+            ctx.fillRect(padX, 340 * u, 280 * u, 54 * u);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 ${24 * u}px "Space Grotesk", sans-serif`;
+            ctx.fillText('ANNUAL REPORT', padX + 24 * u, 367 * u);
+          }
+
+          let eSize = 98 * u;
+          ctx.font = `800 ${eSize}px "Syne", sans-serif`;
+          while ((ctx.measureText(data.title1).width > W - padX * 2 || ctx.measureText(data.title2).width > W - padX * 2) && eSize > 48 * u) {
+            eSize -= 4 * u;
+            ctx.font = `800 ${eSize}px "Syne", sans-serif`;
+          }
+          ctx.fillStyle = '#111111';
+          ctx.fillText(data.title1, padX, 580 * u);
+          ctx.fillStyle = PAL.a1;
+          ctx.fillText(data.title2, padX, 580 * u + eSize * 1.15);
+
+          ctx.fillStyle = '#111111';
+          ctx.fillRect(padX, 880 * u, W - padX * 2, 6 * u);
+          ctx.font = `700 ${30 * u}px "Space Grotesk", sans-serif`;
+          ctx.fillText(`${data.achs.length} KEY MILESTONES RECORDED →`, padX, 955 * u);
+        } else {
+          if (gh && gh.avatarImg) {
+            drawRadialGlow(ctx, W / 2, 540 * u, 290 * u, 'rgba(34,255,102,', 0.25);
+            drawCircularAvatar(ctx, gh.avatarImg, W / 2, 540 * u, 165 * u, PAL.a1, u);
+
+            ctx.textAlign = 'center';
+            ctx.font = `800 ${34 * u}px "${PAL.fontT}", sans-serif`;
+            ctx.fillStyle = PAL.fg;
+            ctx.fillText((gh.name || gh.login).toUpperCase(), W / 2, 765 * u);
+
+            ctx.font = `700 ${24 * u}px "${PAL.fontB}", sans-serif`;
+            ctx.fillStyle = PAL.a2;
+            ctx.fillText(`${gh.repos} REPOS  •  ★ ${gh.stars} STARS  •  ${gh.followers} FOLLOWERS`, W / 2, 818 * u);
+          } else {
+            const artCat = tpl === 'cyber' ? 'security' : (tpl === 'bento' ? 'trophy' : 'ai');
+            drawTechVector(ctx, artCat, W / 2, 600 * u, 440 * u, PAL.a1, PAL.a2, localT);
+          }
+
+          let tSize = 90 * u;
+          const maxW = W - padX * 2;
+          ctx.font = `900 ${tSize}px "${PAL.fontT}", sans-serif`;
+          while ((ctx.measureText(data.title1).width > maxW || ctx.measureText(data.title2).width > maxW) && tSize > 48 * u) {
+            tSize -= 3 * u;
+            ctx.font = `900 ${tSize}px "${PAL.fontT}", sans-serif`;
+          }
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = PAL.a1;
+          ctx.fillText(data.title1, W / 2, 1020 * u);
+          ctx.fillStyle = PAL.fg;
+          ctx.fillText(data.title2, W / 2, 1020 * u + tSize * 1.12);
+
+          if (gh && gh.langs.length > 0) {
+            const pills = gh.langs.slice(0, 3);
+            const pillW = 210 * u, pGap = 18 * u;
+            const totalPW = pills.length * pillW + (pills.length - 1) * pGap;
+            pills.forEach((lang, pi) => {
+              const px = W / 2 - totalPW / 2 + pi * (pillW + pGap);
+              drawRoundRect(ctx, px, 1255 * u, pillW, 50 * u, 25 * u);
+              ctx.fillStyle = 'rgba(255,255,255,0.08)';
+              ctx.fill();
+              ctx.strokeStyle = pi === 0 ? PAL.a1 : PAL.a2;
+              ctx.lineWidth = 2 * u;
+              ctx.stroke();
+              ctx.font = `700 ${21 * u}px "${PAL.fontB}", sans-serif`;
+              ctx.fillStyle = '#ffffff';
+              ctx.fillText(lang, px + pillW / 2, 1280 * u);
+            });
+          }
+
+          drawRoundRect(ctx, W / 2 - 220 * u, 1380 * u, 440 * u, 68 * u, tpl === 'cyber' ? 6 * u : 34 * u);
+          ctx.fillStyle = PAL.card;
+          ctx.fill();
+          ctx.strokeStyle = PAL.a2;
+          ctx.lineWidth = 2.5 * u;
+          ctx.stroke();
+
+          ctx.font = `700 ${25 * u}px "${PAL.fontB}", sans-serif`;
+          ctx.fillStyle = PAL.fg;
+          ctx.fillText(`${data.achs.length} HIGHLIGHTS UNLOCKED`, W / 2, 1414 * u);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      // ---------- 2. ACHIEVEMENT SLIDE ----------
+      else if (slide.type === 'ach') {
+        const { ach, index, totalAch } = slide;
+        const cat = detectTechCategory(ach.text);
+        const shiftY = (1 - enterP) * 44 * u;
+        ctx.translate(0, shiftY);
+        const cardW = W - padX * 2;
+
+        if (tpl === 'editorial') {
+          ctx.fillStyle = 'rgba(17,17,17,0.06)';
+          ctx.font = `800 ${280 * u}px "Syne", sans-serif`;
+          ctx.fillText(`${index + 1 < 10 ? '0' : ''}${index + 1}`, padX - 10 * u, 390 * u);
+
+          const boxX = padX, boxY = 300 * u, boxW = cardW, boxH = 680 * u;
+          if (ach.img) {
+            drawAlignedImageInBox(ctx, ach, boxX, boxY, boxW, boxH, 0, '#111111', u, '#e7e0d4');
+          } else {
+            ctx.fillStyle = '#111111';
+            ctx.fillRect(boxX, boxY, boxW, boxH);
+            drawTechVector(ctx, cat, W / 2, boxY + boxH / 2, 460 * u, PAL.a1, '#ffffff', localT);
+          }
+
+          const cY = 1050 * u, cH = 590 * u;
+          ctx.fillStyle = PAL.a1;
+          ctx.fillRect(padX + 16 * u, cY + 16 * u, cardW, cH);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(padX, cY, cardW, cH);
+          ctx.strokeStyle = '#111111';
+          ctx.lineWidth = 5 * u;
+          ctx.strokeRect(padX, cY, cardW, cH);
+
+          ctx.save();
+          ctx.beginPath(); ctx.rect(padX + 6 * u, cY + 6 * u, cardW - 12 * u, cH - 12 * u); ctx.clip();
+          ctx.fillStyle = PAL.a1;
+          ctx.font = `800 ${24 * u}px "Space Grotesk", sans-serif`;
+          ctx.fillText(`ISSUE #${index + 1 < 10 ? '0' : ''}${index + 1} // ${cat.toUpperCase()}`, padX + 42 * u, cY + 56 * u);
+
+          drawPointsInsideBox(ctx, ach.text, padX + 42 * u, cY + 98 * u, cardW - 84 * u, cH - 130 * u, 800, 'Space Grotesk', '#111111', PAL.a1, u);
+          ctx.restore();
+        }
+        else if (tpl === 'bento') {
+          const topY = 205 * u, topH = 620 * u;
+          drawRoundRect(ctx, padX, topY, cardW, topH, 36 * u);
+          ctx.fillStyle = PAL.card;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 2 * u;
+          ctx.stroke();
+
+          ctx.save();
+          drawRoundRect(ctx, padX, topY, cardW, topH, 36 * u);
+          ctx.clip();
+          drawRoundRect(ctx, padX + 42 * u, topY + 38 * u, 280 * u, 48 * u, 24 * u);
+          ctx.fillStyle = 'rgba(245,196,81,0.14)';
+          ctx.fill();
+          ctx.fillStyle = PAL.a1;
+          ctx.font = `800 ${21 * u}px "Outfit", sans-serif`;
+          ctx.fillText(`HIGHLIGHT ${index + 1} OF ${totalAch}`, padX + 64 * u, topY + 62 * u);
+
+          drawPointsInsideBox(ctx, ach.text, padX + 42 * u, topY + 114 * u, cardW - 84 * u, topH - 146 * u, 800, 'Outfit', '#ffffff', PAL.a1, u);
+          ctx.restore();
+
+          const botY = 855 * u, botH = 840 * u;
+          if (ach.img) {
+            drawAlignedImageInBox(ctx, ach, padX, botY, cardW, botH, 36 * u, 'rgba(255,255,255,0.16)', u, '#10121a');
+          } else {
+            drawRoundRect(ctx, padX, botY, cardW, botH, 36 * u);
+            ctx.fillStyle = '#12141e';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+            ctx.stroke();
+            drawTechVector(ctx, cat, W / 2, botY + botH / 2, 520 * u, PAL.a1, PAL.a2, localT);
+          }
+        }
+        else if (tpl === 'cyber') {
+          const winY = 205 * u, winH = 1490 * u;
+          drawRoundRect(ctx, padX, winY, cardW, winH, 12 * u);
+          ctx.fillStyle = PAL.card;
+          ctx.fill();
+          ctx.strokeStyle = PAL.a1;
+          ctx.lineWidth = 2.5 * u;
+          ctx.stroke();
+
+          ctx.save();
+          drawRoundRect(ctx, padX, winY, cardW, winH, 12 * u);
+          ctx.clip();
+          ctx.fillStyle = 'rgba(0,255,136,0.12)';
+          ctx.fillRect(padX, winY, cardW, 64 * u);
+          ctx.fillStyle = PAL.a1;
+          ctx.font = `700 ${22 * u}px "JetBrains Mono", monospace`;
+          ctx.fillText(`root@2026:~/wins/${index + 1 < 10 ? '0' : ''}${index + 1}.log`, padX + 28 * u, winY + 32 * u);
+
+          const mediaY = winY + 94 * u, mediaH = 650 * u;
+          if (ach.img) {
+            drawAlignedImageInBox(ctx, ach, padX + 36 * u, mediaY, cardW - 72 * u, mediaH, 8 * u, PAL.a2, u, '#020805');
+          } else {
+            drawTechVector(ctx, cat, W / 2, mediaY + mediaH / 2, 480 * u, PAL.a1, PAL.a2, localT);
+          }
+
+          ctx.fillStyle = PAL.a2;
+          ctx.font = `700 ${23 * u}px "JetBrains Mono", monospace`;
+          ctx.fillText(`$ cat milestone_${index + 1}.txt`, padX + 40 * u, winY + 800 * u);
+
+          drawPointsInsideBox(ctx, ach.text, padX + 40 * u, winY + 845 * u, cardW - 80 * u, 540 * u, 700, 'JetBrains Mono', '#ffffff', PAL.a1, u);
+
+          ctx.fillStyle = PAL.a1;
+          ctx.font = `700 ${21 * u}px "JetBrains Mono", monospace`;
+          ctx.fillText(`[STATUS: VERIFIED]  [CAT: ${cat.toUpperCase()}]`, padX + 40 * u, winY + winH - 46 * u);
+          ctx.restore();
+        }
+        else {
+          const badgeW = 260 * u, badgeH = 56 * u;
+          drawRoundRect(ctx, padX, 205 * u, badgeW, badgeH, 28 * u);
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fill();
+          ctx.strokeStyle = PAL.a1;
+          ctx.lineWidth = 2.5 * u;
+          ctx.stroke();
+
+          ctx.font = `800 ${24 * u}px "${PAL.fontT}", sans-serif`;
+          ctx.fillStyle = PAL.a1;
+          ctx.textAlign = 'center';
+          ctx.fillText(`WIN #${index + 1 < 10 ? '0' : ''}${index + 1} / ${totalAch < 10 ? '0' : ''}${totalAch}`, padX + badgeW / 2, 233 * u);
+          ctx.textAlign = 'left';
+
+          const boxY = 295 * u, boxH = 650 * u;
+          if (ach.img) {
+            drawAlignedImageInBox(ctx, ach, padX, boxY, cardW, boxH, 30 * u, PAL.a2, u, '#080912');
+          } else {
+            drawTechVector(ctx, cat, W / 2, boxY + boxH / 2, 510 * u, PAL.a1, PAL.a2, localT);
+          }
+
+          const cardY = 1005 * u, cardH = 670 * u;
+          drawRoundRect(ctx, padX, cardY, cardW, cardH, 32 * u);
+          ctx.fillStyle = PAL.card;
+          ctx.fill();
+          ctx.strokeStyle = tpl === 'spatial' ? PAL.a2 : 'rgba(255,255,255,0.18)';
+          ctx.lineWidth = 2.5 * u;
+          ctx.stroke();
+
+          ctx.save();
+          drawRoundRect(ctx, padX, cardY, cardW, cardH, 32 * u);
+          ctx.clip();
+
+          drawRoundRect(ctx, padX + 44 * u, cardY, cardW - 88 * u, 8 * u, 4 * u);
+          ctx.fillStyle = index % 2 === 0 ? PAL.a1 : PAL.a2;
+          ctx.fill();
+
+          ctx.font = `700 ${23 * u}px "${PAL.fontB}", sans-serif`;
+          ctx.fillStyle = PAL.a2;
+          ctx.fillText(`// ${cat.toUpperCase()} MILESTONE`, padX + 46 * u, cardY + 66 * u);
+
+          drawPointsInsideBox(ctx, ach.text, padX + 46 * u, cardY + 112 * u, cardW - 92 * u, cardH - 148 * u, 800, PAL.fontT, '#ffffff', PAL.a1, u);
+          ctx.restore();
+        }
+      }
+
+      // ---------- 3. SUMMARY SLIDE (Swiss Poster Overlap FIXED!) ----------
+      else if (slide.type === 'summary') {
+        const hdrSize = tpl === 'editorial' ? 54 * u : 66 * u;
+        ctx.font = `900 ${hdrSize}px "${PAL.fontT}", sans-serif`;
+        ctx.fillStyle = PAL.a1;
+        ctx.fillText('2026 RECAP', padX, 222 * u);
+        ctx.fillStyle = PAL.fg;
+        ctx.fillText('ALL HIGHLIGHTS.', padX, 294 * u);
+
+        const listTop = 372 * u, listBottom = 1755 * u;
+        const count = data.achs.length;
+        const gap = Math.max(10 * u, (22 - count * 1.4) * u);
+        const rowH = Math.min(220 * u, (listBottom - listTop - gap * (count - 1)) / count);
+
+        data.achs.forEach((ach, i) => {
+          const itemP = easeOutExpo(clamp01((localT - i * 0.04) / 0.35));
+          const ry = listTop + i * (rowH + gap);
+          const col = i % 3 === 0 ? PAL.a1 : (i % 3 === 1 ? PAL.a2 : PAL.a3);
+
+          ctx.save();
+          ctx.globalAlpha = slideAlpha * itemP;
+          ctx.translate((1 - itemP) * -36 * u, 0);
+
+          drawRoundRect(ctx, padX, ry, W - padX * 2, rowH, tpl === 'editorial' ? 0 : Math.min(26 * u, rowH * 0.25));
+          ctx.fillStyle = PAL.card;
+          ctx.fill();
+          ctx.strokeStyle = tpl === 'editorial' ? '#111111' : 'rgba(255,255,255,0.16)';
+          ctx.lineWidth = tpl === 'editorial' ? 3 * u : 2 * u;
+          ctx.stroke();
+
+          ctx.save();
+          drawRoundRect(ctx, padX, ry, W - padX * 2, rowH, tpl === 'editorial' ? 0 : Math.min(26 * u, rowH * 0.25));
+          ctx.clip();
+
+          drawRoundRect(ctx, padX + 16 * u, ry + rowH * 0.2, 8 * u, rowH * 0.6, 4 * u);
+          ctx.fillStyle = col;
+          ctx.fill();
+
+          // Measure exact number width dynamically so Syne / JetBrains NEVER overlaps text!
+          const numStr = i + 1 < 10 ? `0${i + 1}` : `${i + 1}`;
+          const numFs = Math.min(30 * u, rowH * 0.26);
+          ctx.font = `800 ${numFs}px "${PAL.fontT}", sans-serif`;
+          const numW = ctx.measureText('00').width;
+          ctx.fillStyle = col;
+          ctx.fillText(numStr, padX + 38 * u, ry + rowH / 2);
+
+          const tx = padX + 38 * u + numW + 20 * u;
+          const tw = Math.max(120 * u, (W - padX) - tx - 26 * u);
+          let fs = Math.min(26 * u, (rowH - 20 * u) / 2.6);
+          ctx.font = `700 ${fs}px "${PAL.fontB}", sans-serif`;
+          const flatTxt = splitIntoPoints(ach.text || `PHOTO HIGHLIGHT #0${i + 1}`).join(' • ').toUpperCase();
+          let lines = wrapLines(ctx, flatTxt, tw);
+          while (lines.length > 2 && fs > 15 * u) {
+            fs -= 1.5 * u;
+            ctx.font = `700 ${fs}px "${PAL.fontB}", sans-serif`;
+            lines = wrapLines(ctx, flatTxt, tw);
+          }
+          const lh = fs * 1.22;
+          const shown = lines.slice(0, 2);
+          const sy = ry + rowH / 2 - ((shown.length - 1) * lh) / 2;
+          shown.forEach((l, li) => {
+            drawHighlightedLine(ctx, l, tx, sy + li * lh, PAL.fg, col);
+          });
+
+          ctx.restore();
+          ctx.restore();
+        });
+      }
+
+      // ---------- 4. OUTRO SLIDE + DYNAMIC 2026 DEV DNA CARD ----------
+      else if (slide.type === 'outro') {
+        const s = easeOutBack(enterP);
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(0.9 + 0.1 * s, 0.9 + 0.1 * s);
+        ctx.translate(-W / 2, -H / 2);
+
+        if (state.github && state.github.avatarImg) {
+          drawCircularAvatar(ctx, state.github.avatarImg, W / 2, 450 * u, 140 * u, PAL.a1, u);
+        } else {
+          drawTechVector(ctx, 'trophy', W / 2, 460 * u, 380 * u, PAL.a1, PAL.a2, localT);
+        }
+
+        // Signature 2026 Dev DNA Card
+        const dnaX = padX, dnaY = 710 * u, dnaW = W - padX * 2, dnaH = 305 * u;
+        drawRoundRect(ctx, dnaX, dnaY, dnaW, dnaH, tpl === 'editorial' ? 0 : 28 * u);
+        ctx.fillStyle = PAL.card;
+        ctx.fill();
+        ctx.strokeStyle = PAL.a1;
+        ctx.lineWidth = 3 * u;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = `800 ${21 * u}px "${PAL.fontB}", sans-serif`;
+        ctx.fillStyle = PAL.a2;
+        ctx.fillText(`🧬 2026 DEV DNA // ${dna.badge}`, W / 2, dnaY + 52 * u);
+
+        let dnaTitleFs = 50 * u;
+        ctx.font = `900 ${dnaTitleFs}px "${PAL.fontT}", sans-serif`;
+        while (ctx.measureText(dna.title).width > dnaW - 48 * u && dnaTitleFs > 28 * u) {
+          dnaTitleFs -= 3 * u;
+          ctx.font = `900 ${dnaTitleFs}px "${PAL.fontT}", sans-serif`;
+        }
+        ctx.fillStyle = PAL.fg;
+        ctx.fillText(dna.title, W / 2, dnaY + 124 * u);
+
+        const scoreVal = dna.grindScore === null ? 0 : dna.grindScore;
+        const sbW = 540 * u, sbH = 18 * u, sbX = W / 2 - sbW / 2, sbY = dnaY + 186 * u;
+        drawRoundRect(ctx, sbX, sbY, sbW, sbH, 9 * u);
+        ctx.fillStyle = tpl === 'editorial' ? 'rgba(17,17,17,0.14)' : 'rgba(255,255,255,0.14)';
+        ctx.fill();
+        if (scoreVal > 0) {
+          drawRoundRect(ctx, sbX, sbY, sbW * (scoreVal / 100) * enterP, sbH, 9 * u);
+          ctx.fillStyle = PAL.a1;
+          ctx.fill();
+        }
+
+        ctx.font = `800 ${23 * u}px "${PAL.fontB}", sans-serif`;
+        ctx.fillStyle = PAL.a1;
+        ctx.fillText(
+          dna.grindScore === null ? 'ENTER ACHIEVEMENTS TO UNLOCK SCORE' : `${dna.tier} • GRIND INDEX: ${dna.grindScore} / 100`,
+          W / 2,
+          dnaY + 246 * u
+        );
+
+        let fSize = 60 * u;
+        ctx.font = `900 ${fSize}px "${PAL.fontT}", sans-serif`;
+        let fLines = wrapLines(ctx, data.footer, W - padX * 2);
+        while (fLines.length > 2 && fSize > 36 * u) {
+          fSize -= 3 * u;
+          ctx.font = `900 ${fSize}px "${PAL.fontT}", sans-serif`;
+          fLines = wrapLines(ctx, data.footer, W - padX * 2);
+        }
+        fLines.forEach((ln, li) => {
+          ctx.fillStyle = li === 0 ? PAL.fg : PAL.a1;
+          ctx.fillText(ln, W / 2, 1175 * u + li * fSize * 1.18);
+        });
+
+        const bars = [PAL.a1, PAL.a2, PAL.a3, PAL.a1, PAL.a2];
+        for (let b = 0; b < 5; b++) {
+          const bh = (24 + Math.abs(Math.sin(t * 24 + b * 1.2)) * 52) * u;
+          drawRoundRect(ctx, W / 2 - 48 * u + b * 22 * u, 1465 * u - bh / 2, 12 * u, bh, 6 * u);
+          ctx.fillStyle = bars[b];
+          ctx.fill();
+        }
+
+        if (data.handle) {
+          ctx.font = `700 ${30 * u}px "${PAL.fontB}", sans-serif`;
+          ctx.fillStyle = PAL.a2;
+          ctx.fillText(data.handle, W / 2, 1605 * u);
+        }
+        ctx.textAlign = 'left';
+      }
+
+      ctx.restore();
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      if (data.isPlaceholderMode) {
+        ctx.fillStyle = tpl === 'editorial' ? 'rgba(17,17,17,0.55)' : 'rgba(255,255,255,0.45)';
+        ctx.font = `700 ${20 * u}px "${PAL.fontB}", sans-serif`;
+        ctx.fillText('PREVIEW MODE — TYPE YOUR WINS OR FETCH GITHUB ABOVE', W / 2, H - 54 * u);
+      } else if (state.showWatermark) {
+        ctx.fillStyle = tpl === 'editorial' ? 'rgba(17,17,17,0.45)' : 'rgba(255,255,255,0.36)';
+        ctx.font = `700 ${19 * u}px "${PAL.fontB}", sans-serif`;
+        ctx.fillText('MADE WITH WRAPSTACK PRO', W / 2, H - 48 * u);
+      }
+      ctx.restore();
+    }
+
+    // ---------- Achievements Builder ----------
+    const achListEl = document.getElementById('achievementsList');
+    const achCountLabel = document.getElementById('achCountLabel');
+    const switchPointBtn = document.getElementById('switchPointStyleBtn');
+
+    function updatePointStyleBtn() {
+      switchPointBtn.textContent = `🎲 Point Style: ${POINT_STYLES[pointStyleIdx].label}`;
+    }
+
+    switchPointBtn.addEventListener('click', () => {
+      pointStyleIdx = (pointStyleIdx + 1) % POINT_STYLES.length;
+      updatePointStyleBtn();
+      showToast(`Point Style: ${POINT_STYLES[pointStyleIdx].label}`);
+    });
+
+    function jumpToAchievementSlide(achIndex) {
+      const { slides } = buildSlidePlan();
+      const target = slides.find((s) => s.type === 'ach' && s.index === achIndex);
+      if (!target) return;
+      currentT = target.start + (target.end - target.start) * 0.5;
+      isPlaying = false;
+      playPauseBtn.textContent = '▶';
+      slider.value = Math.round(currentT * 1000);
+      stopSyncedMusic();
+    }
+
+    function renderAchInputs() {
+      achListEl.innerHTML = '';
+      achCountLabel.textContent = `${state.achievements.length} Slide${state.achievements.length > 1 ? 's' : ''}`;
+
+      state.achievements.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'ach-item';
+
+        const cat = item.text.trim() ? detectTechCategory(item.text) : null;
+        const hintStr = item.imgName
+          ? `📷 ${item.imgName}`
+          : (cat ? `⚡ Auto Graphic: ${cat.toUpperCase()}` : '⚡ Auto-detects GitHub / AI / Security / Cloud / Code visual');
+
+        div.innerHTML = `
+          <div class="ach-top">
+            <span class="ach-num">${idx + 1 < 10 ? '0' + (idx + 1) : idx + 1}</span>
+            <textarea rows="2" placeholder="Point 1 (press Enter for Point 2...)" maxlength="180">${item.text}</textarea>
+          </div>
+          <div class="ach-meta">
+            <span class="tech-tag-hint">${hintStr}</span>
+            <div class="ach-btns">
+              <label class="mini-btn" style="cursor:pointer;">
+                ${item.img ? 'Change Photo' : '📷 Add Image'}
+                <input type="file" accept="image/*" style="display:none;" />
+              </label>
+              ${item.img ? `<button class="mini-btn clear-img">Remove Photo</button>` : ''}
+              ${state.achievements.length > 1 ? `<button class="mini-btn del">✕</button>` : ''}
+            </div>
+          </div>
+          ${item.img ? `
+            <div class="img-align-panel">
+              <div class="align-row">
+                <span style="font-size:11px; font-weight:700; color:var(--cyan);">Image Box Alignment</span>
+                <div class="ach-btns">
+                  <button class="mini-btn fit-cover ${item.fit === 'cover' ? 'active' : ''}">Cover (Fill)</button>
+                  <button class="mini-btn fit-contain ${item.fit === 'contain' ? 'active' : ''}">Contain (Full)</button>
+                  <button class="mini-btn check-box-btn">👁 Check in Box</button>
+                  <button class="mini-btn reset-align-btn">Reset</button>
+                </div>
+              </div>
+              <div class="align-sliders">
+                <label class="slider-mini">
+                  <span>Zoom (${Math.round(item.zoom * 100)}%)</span>
+                  <input type="range" class="zoom-sl" min="100" max="250" value="${Math.round(item.zoom * 100)}" />
+                </label>
+                <label class="slider-mini">
+                  <span>Left / Right (${item.panX}%)</span>
+                  <input type="range" class="panx-sl" min="-100" max="100" value="${item.panX}" />
+                </label>
+                <label class="slider-mini">
+                  <span>Up / Down (${item.panY}%)</span>
+                  <input type="range" class="pany-sl" min="-100" max="100" value="${item.panY}" />
+                </label>
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        const txtArea = div.querySelector('textarea');
+        const hintEl = div.querySelector('.tech-tag-hint');
+        txtArea.addEventListener('input', (e) => {
+          state.achievements[idx].text = e.target.value;
+          updateDnaStrip();
+          if (!state.achievements[idx].img) {
+            const c = e.target.value.trim() ? detectTechCategory(e.target.value) : null;
+            hintEl.textContent = c ? `⚡ Auto Graphic: ${c.toUpperCase()}` : '⚡ Auto-detects GitHub / AI / Security / Cloud / Code visual';
+          }
+        });
+
+        div.querySelector('input[type="file"]').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              state.achievements[idx].img = img;
+              state.achievements[idx].imgName = file.name.slice(0, 18);
+              state.achievements[idx].fit = 'cover';
+              state.achievements[idx].zoom = 1;
+              state.achievements[idx].panX = 0;
+              state.achievements[idx].panY = 0;
+              renderAchInputs();
+              jumpToAchievementSlide(idx);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        if (item.img) {
+          div.querySelector('.clear-img').addEventListener('click', () => {
+            state.achievements[idx].img = null;
+            state.achievements[idx].imgName = '';
+            renderAchInputs();
+          });
+          div.querySelector('.fit-cover').addEventListener('click', () => {
+            state.achievements[idx].fit = 'cover';
+            renderAchInputs();
+            jumpToAchievementSlide(idx);
+          });
+          div.querySelector('.fit-contain').addEventListener('click', () => {
+            state.achievements[idx].fit = 'contain';
+            renderAchInputs();
+            jumpToAchievementSlide(idx);
+          });
+          div.querySelector('.check-box-btn').addEventListener('click', () => jumpToAchievementSlide(idx));
+          div.querySelector('.reset-align-btn').addEventListener('click', () => {
+            state.achievements[idx].zoom = 1;
+            state.achievements[idx].panX = 0;
+            state.achievements[idx].panY = 0;
+            renderAchInputs();
+            jumpToAchievementSlide(idx);
+          });
+          div.querySelector('.zoom-sl').addEventListener('input', (e) => {
+            state.achievements[idx].zoom = Number(e.target.value) / 100;
+            e.target.previousElementSibling.textContent = `Zoom (${e.target.value}%)`;
+            jumpToAchievementSlide(idx);
+          });
+          div.querySelector('.panx-sl').addEventListener('input', (e) => {
+            state.achievements[idx].panX = Number(e.target.value);
+            e.target.previousElementSibling.textContent = `Left / Right (${e.target.value}%)`;
+            jumpToAchievementSlide(idx);
+          });
+          div.querySelector('.pany-sl').addEventListener('input', (e) => {
+            state.achievements[idx].panY = Number(e.target.value);
+            e.target.previousElementSibling.textContent = `Up / Down (${e.target.value}%)`;
+            jumpToAchievementSlide(idx);
+          });
+        }
+
+        const delBtn = div.querySelector('.del');
+        if (delBtn) {
+          delBtn.addEventListener('click', () => {
+            state.achievements.splice(idx, 1);
+            renderAchInputs();
+            updateDnaStrip();
+          });
+        }
+
+        achListEl.appendChild(div);
+      });
+      updateDnaStrip();
+    }
+
+    document.getElementById('addAchBtn').addEventListener('click', () => {
+      state.achievements.push({ text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 });
+      renderAchInputs();
+    });
+
+    // ---------- Instant Audio Playback ----------
+    const sharedAudio = document.getElementById('sharedAudioPlayer');
+    let playingPreviewId = null;
+
+    function playAudioInstant(url, startSec) {
+      if (sharedAudio.src !== url) sharedAudio.src = url;
+      if (startSec > 0) {
+        const doSeek = () => { try { sharedAudio.currentTime = startSec; } catch {} };
+        if (sharedAudio.readyState >= 1) doSeek();
+        else sharedAudio.addEventListener('loadedmetadata', doSeek, { once: true });
+      } else {
+        try { sharedAudio.currentTime = 0; } catch {}
+      }
+      sharedAudio.play().catch(() => {});
+    }
+
+    // ---------- Instagram-Style Audio Waveform Trimmer Modal ----------
+    const trimModal = document.getElementById('trimModal');
+    const trimWaveCanvas = document.getElementById('trimWaveCanvas');
+    const trimCtx = trimWaveCanvas.getContext('2d');
+    const trimStartRange = document.getElementById('trimStartRange');
+    const trimEndRange = document.getElementById('trimEndRange');
+    const trimPlayBtn = document.getElementById('trimPlayBtn');
+
+    let trimBars = [];
+    let trimDragMode = null;
+    let trimDragStartX = 0;
+    let trimInitStart = 0;
+    let trimInitEnd = 30;
+    let trimModalOpen = false;
+    let itunesResultsList = [];
+
+    function buildWavePeaks(seedStr, audioBuffer) {
+      const barCount = 58;
+      const peaks = [];
+      if (audioBuffer) {
+        const ch = audioBuffer.getChannelData(0);
+        const step = Math.max(1, Math.floor(ch.length / barCount));
+        for (let i = 0; i < barCount; i++) {
+          let max = 0;
+          const offset = i * step;
+          for (let j = 0; j < step; j += Math.max(1, Math.floor(step / 20))) {
+            const v = Math.abs(ch[offset + j] || 0);
+            if (v > max) max = v;
+          }
+          peaks.push(Math.max(0.16, Math.min(1, max * 1.15)));
+        }
+      } else {
+        let s = 12345;
+        const str = String(seedStr || 'wrapstack');
+        for (let k = 0; k < str.length; k++) s = (s * 31 + str.charCodeAt(k)) % 99991;
+        for (let i = 0; i < barCount; i++) {
+          s = (s * 16807) % 2147483647;
+          const r = (s % 1000) / 1000;
+          const env = 0.52 + 0.34 * Math.sin((i / barCount) * Math.PI);
+          peaks.push(Math.max(0.18, Math.min(0.98, env * (0.45 + 0.55 * r))));
+        }
+      }
+      return peaks;
+    }
+
+    function updateTrimLabels() {
+      const s = state.musicTrimStart;
+      const e = state.musicTrimEnd;
+      const dur = Math.max(1, e - s);
+      document.getElementById('trimStartLabel').textContent = fmtTime(s);
+      document.getElementById('trimEndLabel').textContent = fmtTime(e);
+      document.getElementById('trimDurLabel').textContent = `${dur.toFixed(1)}s loop`;
+      document.getElementById('trimStartVal').textContent = `${fmtTime(s)} (${s.toFixed(1)}s)`;
+      document.getElementById('trimEndVal').textContent = `${fmtTime(e)} (${e.toFixed(1)}s)`;
+      trimStartRange.value = s;
+      trimEndRange.value = e;
+    }
+
+    function drawTrimWave() {
+      if (!trimModalOpen) return;
+      const W = trimWaveCanvas.width;
+      const H = trimWaveCanvas.height;
+      const total = state.musicTotalDur || 30;
+      const x1 = (state.musicTrimStart / total) * W;
+      const x2 = (state.musicTrimEnd / total) * W;
+
+      trimCtx.clearRect(0, 0, W, H);
+      trimCtx.fillStyle = '#07090f';
+      trimCtx.fillRect(0, 0, W, H);
+
+      drawRoundRect(trimCtx, x1, 6, Math.max(10, x2 - x1), H - 12, 10);
+      trimCtx.fillStyle = 'rgba(34, 255, 102, 0.12)';
+      trimCtx.fill();
+
+      const n = trimBars.length;
+      const barSpace = W / n;
+      const barW = Math.max(3, barSpace * 0.58);
+      for (let i = 0; i < n; i++) {
+        const bx = i * barSpace + (barSpace - barW) / 2;
+        const bh = trimBars[i] * (H - 30);
+        const by = (H - bh) / 2;
+        const inRange = (bx + barW / 2) >= x1 && (bx + barW / 2) <= x2;
+        trimCtx.fillStyle = inRange ? '#22ff66' : 'rgba(255,255,255,0.22)';
+        drawRoundRect(trimCtx, bx, by, barW, bh, barW / 2);
+        trimCtx.fill();
+      }
+
+      if (!sharedAudio.paused && playingPreviewId === 'trim') {
+        const px = clamp01(sharedAudio.currentTime / total) * W;
+        trimCtx.strokeStyle = '#ffffff';
+        trimCtx.lineWidth = 2.5;
+        trimCtx.beginPath();
+        trimCtx.moveTo(px, 8);
+        trimCtx.lineTo(px, H - 8);
+        trimCtx.stroke();
+      }
+
+      drawRoundRect(trimCtx, x1, 6, Math.max(10, x2 - x1), H - 12, 10);
+      trimCtx.strokeStyle = '#22ff66';
+      trimCtx.lineWidth = 3;
+      trimCtx.stroke();
+
+      [x1, x2].forEach((hx) => {
+        drawRoundRect(trimCtx, hx - 7, H / 2 - 22, 14, 44, 7);
+        trimCtx.fillStyle = '#22ff66';
+        trimCtx.fill();
+        trimCtx.fillStyle = '#030605';
+        trimCtx.fillRect(hx - 1.5, H / 2 - 10, 3, 20);
+      });
+
+      requestAnimationFrame(drawTrimWave);
+    }
+
+    function playTrimmedSlice() {
+      const srcUrl = state.musicMode === 'itunes' && state.selectedItunesSong
+        ? state.selectedItunesSong.previewUrl
+        : (state.musicMode === 'upload' && state.uploadedAudioUrl ? state.uploadedAudioUrl : '');
+      if (!srcUrl) return;
+      playingPreviewId = 'trim';
+      trimPlayBtn.textContent = '⏸ Playing Cut';
+      playAudioInstant(srcUrl, state.musicTrimStart);
+    }
+
+    function openTrimModal() {
+      let title = '', artist = '', cover = '';
+      if (state.musicMode === 'itunes' && state.selectedItunesSong) {
+        title = state.selectedItunesSong.trackName;
+        artist = `${state.selectedItunesSong.artistName} (30s Preview)`;
+        cover = state.selectedItunesSong.artworkUrl100 || FALLBACK_COVER;
+        state.musicTotalDur = 30;
+        trimBars = buildWavePeaks(state.selectedItunesSong.trackId, null);
+      } else if (state.musicMode === 'upload' && state.uploadedAudioBuffer) {
+        title = state.uploadedAudioFileName;
+        artist = 'Uploaded Full Audio Track';
+        cover = FALLBACK_COVER;
+        state.musicTotalDur = Math.max(5, state.uploadedAudioBuffer.duration);
+        trimBars = buildWavePeaks(0, state.uploadedAudioBuffer);
+      } else return;
+
+      const total = state.musicTotalDur;
+      if (state.musicTrimEnd > total || state.musicTrimEnd <= state.musicTrimStart) {
+        state.musicTrimStart = 0;
+        state.musicTrimEnd = Math.min(total, Math.round(getDurationMs() / 1000) || 15);
+      }
+
+      document.getElementById('trimCover').src = cover;
+      document.getElementById('trimTitle').textContent = title;
+      document.getElementById('trimArtist').textContent = artist;
+
+      trimStartRange.max = Math.max(0, total - 3);
+      trimEndRange.min = 3;
+      trimEndRange.max = total;
+
+      trimModalOpen = true;
+      trimModal.classList.add('show');
+      updateTrimLabels();
+      playTrimmedSlice();
+      requestAnimationFrame(drawTrimWave);
+    }
+
+    function closeTrimModal() {
+      trimModalOpen = false;
+      trimModal.classList.remove('show');
+      if (playingPreviewId === 'trim') {
+        sharedAudio.pause();
+        playingPreviewId = null;
+      }
+      updateSelectedSongBanner();
+    }
+
+    trimWaveCanvas.addEventListener('pointerdown', (e) => {
+      const rect = trimWaveCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * trimWaveCanvas.width;
+      const total = state.musicTotalDur || 30;
+      const x1 = (state.musicTrimStart / total) * trimWaveCanvas.width;
+      const x2 = (state.musicTrimEnd / total) * trimWaveCanvas.width;
+
+      trimWaveCanvas.setPointerCapture(e.pointerId);
+      trimDragStartX = x;
+      trimInitStart = state.musicTrimStart;
+      trimInitEnd = state.musicTrimEnd;
+
+      if (Math.abs(x - x1) < 24) trimDragMode = 'left';
+      else if (Math.abs(x - x2) < 24) trimDragMode = 'right';
+      else if (x > x1 && x < x2) trimDragMode = 'window';
+      else {
+        const span = state.musicTrimEnd - state.musicTrimStart;
+        const clickSec = (x / trimWaveCanvas.width) * total;
+        let ns = Math.max(0, Math.min(total - span, clickSec - span / 2));
+        state.musicTrimStart = Math.round(ns * 2) / 2;
+        state.musicTrimEnd = Math.round((ns + span) * 2) / 2;
+        updateTrimLabels();
+        playTrimmedSlice();
+        trimDragMode = 'window';
+        trimInitStart = state.musicTrimStart;
+        trimInitEnd = state.musicTrimEnd;
+      }
+    });
+
+    trimWaveCanvas.addEventListener('pointermove', (e) => {
+      if (!trimDragMode) return;
+      const rect = trimWaveCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * trimWaveCanvas.width;
+      const total = state.musicTotalDur || 30;
+      const deltaSec = ((x - trimDragStartX) / trimWaveCanvas.width) * total;
+      const minLen = 3;
+
+      if (trimDragMode === 'left') {
+        state.musicTrimStart = Math.max(0, Math.min(state.musicTrimEnd - minLen, Math.round((trimInitStart + deltaSec) * 2) / 2));
+      } else if (trimDragMode === 'right') {
+        state.musicTrimEnd = Math.min(total, Math.max(state.musicTrimStart + minLen, Math.round((trimInitEnd + deltaSec) * 2) / 2));
+      } else if (trimDragMode === 'window') {
+        const span = trimInitEnd - trimInitStart;
+        const ns = Math.max(0, Math.min(total - span, trimInitStart + deltaSec));
+        state.musicTrimStart = Math.round(ns * 2) / 2;
+        state.musicTrimEnd = Math.round((ns + span) * 2) / 2;
+      }
+      updateTrimLabels();
+    });
+
+    trimWaveCanvas.addEventListener('pointerup', () => {
+      if (trimDragMode) { trimDragMode = null; playTrimmedSlice(); }
+    });
+
+    trimStartRange.addEventListener('input', (e) => {
+      state.musicTrimStart = Math.min(Number(e.target.value), state.musicTrimEnd - 3);
+      updateTrimLabels();
+    });
+    trimStartRange.addEventListener('change', playTrimmedSlice);
+
+    trimEndRange.addEventListener('input', (e) => {
+      state.musicTrimEnd = Math.max(Number(e.target.value), state.musicTrimStart + 3);
+      updateTrimLabels();
+    });
+    trimEndRange.addEventListener('change', playTrimmedSlice);
+
+    trimPlayBtn.addEventListener('click', () => {
+      if (!sharedAudio.paused && playingPreviewId === 'trim') {
+        sharedAudio.pause();
+        trimPlayBtn.textContent = '▶ Play Cut';
+      } else {
+        playTrimmedSlice();
+      }
+    });
+
+    document.getElementById('trimConfirmBtn').addEventListener('click', () => {
+      closeTrimModal();
+      showToast(`Audio cut saved: ${fmtTime(state.musicTrimStart)} → ${fmtTime(state.musicTrimEnd)}`);
+    });
+    document.getElementById('trimCloseBtn').addEventListener('click', closeTrimModal);
+    document.getElementById('openTrimBtn').addEventListener('click', openTrimModal);
+
+    sharedAudio.addEventListener('timeupdate', () => {
+      if ((playingPreviewId === 'trim' || playingPreviewId === 'sync') && sharedAudio.readyState >= 2) {
+        if (sharedAudio.currentTime >= state.musicTrimEnd || sharedAudio.currentTime < state.musicTrimStart - 0.8) {
+          sharedAudio.currentTime = state.musicTrimStart;
+        }
+      }
+    });
+
+    sharedAudio.addEventListener('ended', () => {
+      if (playingPreviewId === 'trim' || playingPreviewId === 'sync') {
+        sharedAudio.currentTime = state.musicTrimStart;
+        sharedAudio.play().catch(() => {});
+      } else {
+        playingPreviewId = null;
+        updateItunesButtonStates();
+      }
+    });
+
+    // ---------- Apple iTunes Search ----------
+    const itunesQuery = document.getElementById('itunesQuery');
+    const itunesResultsEl = document.getElementById('itunesResults');
+    const itunesStatus = document.getElementById('itunesStatus');
+    const itunesSpinner = document.getElementById('itunesSpinner');
+    const itunesStatusMsg = document.getElementById('itunesStatusMsg');
+    const selectedBanner = document.getElementById('selectedSongBanner');
+
+    function updateSelectedSongBanner() {
+      const s = state.selectedItunesSong;
+      const sliceStr = `${fmtTime(state.musicTrimStart)} → ${fmtTime(state.musicTrimEnd)}`;
+      if (s && state.musicMode === 'itunes') {
+        document.getElementById('selCover').src = s.artworkUrl100 || FALLBACK_COVER;
+        document.getElementById('selTrimBadge').textContent = `✓ Selected Cut (${sliceStr})`;
+        document.getElementById('selTitle').textContent = s.trackName;
+        document.getElementById('selArtist').textContent = s.artistName;
+        selectedBanner.classList.add('show');
+      } else if (state.uploadedAudioFileName && state.musicMode === 'upload') {
+        document.getElementById('selCover').src = FALLBACK_COVER;
+        document.getElementById('selTrimBadge').textContent = `✓ Uploaded Cut (${sliceStr})`;
+        document.getElementById('selTitle').textContent = state.uploadedAudioFileName;
+        document.getElementById('selArtist').textContent = 'Custom Audio (100% Embedded in Video)';
+        selectedBanner.classList.add('show');
+      } else {
+        selectedBanner.classList.remove('show');
+      }
+    }
+
+    function updateItunesButtonStates() {
+      itunesResultsEl.querySelectorAll('.song-card').forEach((card) => {
+        const tid = Number(card.dataset.tid);
+        const isSel = state.selectedItunesSong && state.selectedItunesSong.trackId === tid;
+        const isPlayingThis = playingPreviewId === tid && !sharedAudio.paused;
+        card.classList.toggle('selected', Boolean(isSel));
+        const pBtn = card.querySelector('.song-play-btn');
+        const sBtn = card.querySelector('.select-song-btn');
+        pBtn.classList.toggle('playing', isPlayingThis);
+        pBtn.textContent = isPlayingThis ? '⏸ Pause 30s' : '▶ Preview 30s';
+        sBtn.textContent = isSel ? '✂ Edit Cut' : 'Select';
+      });
+    }
+
+    function renderItunesResults() {
+      itunesResultsEl.innerHTML = '';
+      itunesResultsList.forEach((song) => {
+        const card = document.createElement('div');
+        card.className = 'song-card';
+        card.dataset.tid = song.trackId;
+        card.innerHTML = `
+          <div class="song-top">
+            <img src="${song.artworkUrl100 || FALLBACK_COVER}" alt="Cover" />
+            <div class="song-meta">
+              <div class="song-title" title="${song.trackName}">${song.trackName}</div>
+              <div class="song-artist" title="${song.artistName}">${song.artistName}</div>
+            </div>
+          </div>
+          <div class="song-bottom">
+            <button class="song-play-btn">▶ Preview 30s</button>
+            <button class="select-song-btn">Select</button>
+          </div>
+        `;
+
+        card.querySelector('.song-play-btn').addEventListener('click', () => {
+          if (playingPreviewId === song.trackId && !sharedAudio.paused) {
+            sharedAudio.pause();
+            playingPreviewId = null;
+          } else {
+            syncMusicOn = false;
+            syncMusicBtn.textContent = '🔇';
+            syncMusicBtn.classList.remove('active');
+            playingPreviewId = song.trackId;
+            playAudioInstant(song.previewUrl, 0);
+          }
+          updateItunesButtonStates();
+        });
+
+        card.querySelector('.select-song-btn').addEventListener('click', () => {
+          const isNew = !state.selectedItunesSong || state.selectedItunesSong.trackId !== song.trackId;
+          state.selectedItunesSong = song;
+          state.musicMode = 'itunes';
+          if (isNew) {
+            state.musicTotalDur = 30;
+            state.musicTrimStart = 0;
+            state.musicTrimEnd = Math.min(30, Math.round(getDurationMs() / 1000) || 15);
+          }
+          updateSelectedSongBanner();
+          updateItunesButtonStates();
+          openTrimModal();
+        });
+
+        itunesResultsEl.appendChild(card);
+      });
+      updateItunesButtonStates();
+    }
+
+    function fetchItunesJSONP(query) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'itunesCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => { cleanup(); reject(new Error('Request timed out')); }, 9000);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        window[cbName] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error('Script blocked')); };
+        script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=8&callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function searchItunes() {
+      const q = itunesQuery.value.trim();
+      if (!q) {
+        itunesResultsEl.innerHTML = '';
+        itunesStatus.classList.add('show');
+        itunesSpinner.style.display = 'none';
+        itunesStatusMsg.textContent = 'Please type a song, artist, or album name.';
+        return;
+      }
+
+      itunesResultsEl.innerHTML = '';
+      itunesStatus.classList.add('show');
+      itunesSpinner.style.display = 'block';
+      itunesStatusMsg.textContent = `Searching Apple iTunes for "${q}"...`;
+
+      try {
+        let data;
+        try {
+          data = await fetchItunesJSONP(q);
+        } catch (jsonpErr) {
+          const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=song&limit=8`);
+          if (!res.ok) throw new Error('API error');
+          data = await res.json();
+        }
+
+        itunesResultsList = (data.results || []).filter((r) => r.previewUrl);
+        itunesSpinner.style.display = 'none';
+        if (itunesResultsList.length === 0) {
+          itunesStatus.classList.add('show');
+          itunesStatusMsg.textContent = `No songs found for "${q}". Try another keyword.`;
+        } else {
+          itunesStatus.classList.remove('show');
+          renderItunesResults();
+        }
+      } catch (err) {
+        itunesSpinner.style.display = 'none';
+        itunesStatus.classList.add('show');
+        itunesStatusMsg.textContent = 'iTunes blocked by AdBlocker/network. Disable shield or use Upload MP3.';
+      }
+    }
+
+    document.getElementById('itunesSearchBtn').addEventListener('click', searchItunes);
+    itunesQuery.addEventListener('keydown', (e) => { if (e.key === 'Enter') searchItunes(); });
+
+    document.getElementById('clearSongBtn').addEventListener('click', () => {
+      stopSyncedMusic();
+      state.selectedItunesSong = null;
+      state.uploadedAudioBuffer = null;
+      state.uploadedAudioFileName = '';
+      state.uploadedAudioUrl = '';
+      updateItunesButtonStates();
+      updateSelectedSongBanner();
+    });
+
+    document.querySelectorAll('.music-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.music-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.musicMode = tab.dataset.mtab;
+        ['itunes', 'upload', 'synth', 'none'].forEach((id) => {
+          document.getElementById(`mtab-${id}`).style.display = id === state.musicMode ? 'block' : 'none';
+        });
+        updateSelectedSongBanner();
+      });
+    });
+
+    document.getElementById('musicUploadInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const tempCtx = new AudioCtx();
+        const arrBuf = await file.arrayBuffer();
+        const decoded = await tempCtx.decodeAudioData(arrBuf);
+        tempCtx.close().catch(() => {});
+
+        state.uploadedAudioBuffer = decoded;
+        state.uploadedAudioFileName = file.name;
+        state.uploadedAudioUrl = URL.createObjectURL(file);
+        state.musicMode = 'upload';
+        state.musicTotalDur = Math.max(5, decoded.duration);
+        state.musicTrimStart = 0;
+        state.musicTrimEnd = Math.min(state.musicTotalDur, Math.round(getDurationMs() / 1000) || 15);
+        updateSelectedSongBanner();
+        openTrimModal();
+      } catch (err) {
+        alert('Could not decode audio file. Please try an MP3, WAV, or M4A file.');
+      }
+    });
+
+    // ---------- FULL Dynamic GitHub Fetch (Structured Points + Dynamic Merit Score!) ----------
+    const ghProfileCard = document.getElementById('ghProfileCard');
+
+    function renderGhCardUI() {
+      const gh = state.github;
+      if (!gh) {
+        ghProfileCard.classList.remove('show');
+        return;
+      }
+      document.getElementById('ghAvatarPreview').src = gh.avatarUrl || FALLBACK_COVER;
+      document.getElementById('ghDisplayName').textContent = gh.name || gh.login;
+      document.getElementById('ghSubInfo').textContent = `@${gh.login} • Coding since ${gh.joinedYear}`;
+      document.getElementById('ghReposVal').textContent = gh.repos;
+      document.getElementById('ghStarsVal').textContent = gh.stars;
+      document.getElementById('ghFollowersVal').textContent = gh.followers;
+      document.getElementById('ghLangVal').textContent = gh.langs[0] || 'CODE';
+      document.getElementById('ghBestRepoName').textContent = gh.bestRepo
+        ? `${gh.bestRepo.name} (★ ${gh.bestRepo.stargazers_count})`
+        : '—';
+      document.getElementById('ghLatestRepoName').textContent = gh.latestRepo
+        ? `${gh.latestRepo.name} (${gh.latestRepo.language || 'Code'})`
+        : '—';
+      ghProfileCard.classList.add('show');
+    }
+
+    document.getElementById('disconnectGhBtn').addEventListener('click', () => {
+      state.github = null;
+      renderGhCardUI();
+      updateDnaStrip();
+      showToast('GitHub profile disconnected.');
+    });
+
+    const syncInputsFromState = () => {
+      document.getElementById('eyebrowInput').value = state.eyebrow;
+      document.getElementById('handleInput').value = state.handle;
+      document.getElementById('title1Input').value = state.title1;
+      document.getElementById('title2Input').value = state.title2;
+      document.getElementById('footerInput').value = state.footer;
+      document.getElementById('watermarkToggle').checked = state.showWatermark;
+      renderAchInputs();
+      renderGhCardUI();
+      updateDnaStrip();
+    };
+
+    async function handleGithubFetch(silentFromUrl = false) {
+      const raw = document.getElementById('githubUserInput').value.trim();
+      const user = raw
+        .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
+        .replace(/^(www\.)?github\.com\//i, '')
+        .replace(/^@/, '')
+        .split(/[/?#]/)[0]
+        .trim();
+
+      if (!user) return !silentFromUrl && showToast('Enter any GitHub username or profile URL!');
+      const btn = document.getElementById('fetchGithubBtn');
+      btn.disabled = true;
+      btn.textContent = 'Fetching...';
+
+      try {
+        const uRes = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}`);
+        if (uRes.status === 403) throw new Error('RATE_LIMIT');
+        if (!uRes.ok) throw new Error('NOT_FOUND');
+        const profile = await uRes.json();
+
+        const [rRes, eRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`).catch(() => null),
+          fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=100`).catch(() => null)
+        ]);
+
+        const repos = (rRes && rRes.ok) ? await rRes.json() : [];
+        const events = (eRes && eRes.ok) ? await eRes.json() : [];
+
+        const ownRepos = Array.isArray(repos) ? repos.filter((r) => !r.fork) : [];
+        const repoPool = ownRepos.length > 0 ? ownRepos : (Array.isArray(repos) ? repos : []);
+
+        const yearNow = new Date().getFullYear().toString();
+        const reposThisYear = repoPool.filter((r) => (r.pushed_at || '').startsWith(yearNow) || (r.created_at || '').startsWith(yearNow)).length;
+        const createdThisYear = repoPool.filter((r) => (r.created_at || '').startsWith(yearNow)).length;
+        const totalStars = repoPool.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+        const totalForks = repoPool.reduce((s, r) => s + (r.forks_count || 0), 0);
+
+        const langCount = {};
+        repoPool.forEach((r) => { if (r.language) langCount[r.language] = (langCount[r.language] || 0) + 1; });
+        const sortedLangEntries = Object.entries(langCount).sort((a, b) => b[1] - a[1]);
+        const sortedLangs = sortedLangEntries.map(([l]) => l.toUpperCase());
+
+        const byStars = [...repoPool].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
+        const byRecent = [...repoPool].sort((a, b) => new Date(b.pushed_at || b.created_at) - new Date(a.pushed_at || a.created_at));
+        const bestRepo = byStars[0] || null;
+        const secondBestRepo = byStars.find((r) => bestRepo && r.name !== bestRepo.name) || null;
+        const latestRepo = byRecent.find((r) => (!bestRepo || r.name !== bestRepo.name) && (!secondBestRepo || r.name !== secondBestRepo.name)) || byRecent[0] || null;
+
+        let recentCommits = 0, recentPRs = 0;
+        if (Array.isArray(events)) {
+          events.forEach((ev) => {
+            if (ev.type === 'PushEvent' && ev.payload && Array.isArray(ev.payload.commits)) recentCommits += ev.payload.commits.length;
+            else if (ev.type === 'PushEvent') recentCommits += 1;
+            else if (ev.type === 'PullRequestEvent') recentPRs += 1;
+          });
+        }
+
+        const joinedYear = profile.created_at ? new Date(profile.created_at).getFullYear() : yearNow;
+
+        const ghObj = {
+          login: profile.login,
+          name: profile.name || profile.login,
+          avatarUrl: profile.avatar_url,
+          avatarImg: null,
+          repos: profile.public_repos,
+          activeThisYear: reposThisYear,
+          stars: totalStars,
+          followers: profile.followers,
+          recentCommits,
+          langs: sortedLangs.length ? sortedLangs : ['CODE'],
+          bestRepo,
+          latestRepo: byRecent[0] || null,
+          joinedYear
+        };
+
+        if (profile.avatar_url) {
+          const avImg = new Image();
+          avImg.crossOrigin = 'anonymous';
+          avImg.onload = () => {
+            if (state.github && state.github.login === profile.login) state.github.avatarImg = avImg;
+          };
+          avImg.onerror = () => {};
+          avImg.src = profile.avatar_url;
+        }
+
+        state.github = ghObj;
+
+        if (!silentFromUrl) {
+          state.eyebrow = `${yearNow} GITHUB WRAPPED`;
+          state.handle = `@${profile.login.toUpperCase()}`;
+          state.title1 = 'SHIPPED CODE.';
+          state.title2 = 'BUILT IN PUBLIC.';
+          state.footer = `ONTO ${Number(yearNow) + 1}.`;
+
+          const achList = [];
+          const s1 = [`${profile.public_repos} PUBLIC REPOSITORIES`];
+          if (reposThisYear > 0) s1.push(`${reposThisYear} REPOS ACTIVE IN ${yearNow}`);
+          if (createdThisYear > 0) s1.push(`${createdThisYear} NEW REPOS CREATED`);
+          achList.push(s1.join('\n'));
+
+          if (sortedLangEntries.length >= 2) {
+            achList.push(sortedLangEntries.slice(0, 3).map(([l, cnt]) => `${l.toUpperCase()} — ${cnt} REPOS`).join('\n'));
+          } else {
+            achList.push(`PRIMARY STACK: ${ghObj.langs[0]}\nCONSISTENT BUILDER`);
+          }
+
+          if (bestRepo) {
+            const pts = [
+              `BEST PROJECT: ${bestRepo.name.toUpperCase()}`,
+              `★ ${bestRepo.stargazers_count} STARS • ${(bestRepo.language || ghObj.langs[0]).toUpperCase()}`
+            ];
+            if (bestRepo.description) pts.push(bestRepo.description.slice(0, 50).toUpperCase());
+            achList.push(pts.join('\n'));
+          }
+
+          if (secondBestRepo) {
+            const pts = [
+              `NOTABLE BUILD: ${secondBestRepo.name.toUpperCase()}`,
+              `STACK: ${(secondBestRepo.language || ghObj.langs[0]).toUpperCase()}`
+            ];
+            if (secondBestRepo.description) pts.push(secondBestRepo.description.slice(0, 48).toUpperCase());
+            achList.push(pts.join('\n'));
+          }
+
+          if (latestRepo && (!bestRepo || latestRepo.name !== bestRepo.name)) {
+            const updDate = new Date(latestRepo.pushed_at || latestRepo.created_at);
+            const mon = updDate.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+            achList.push([
+              `LATEST BUILD: ${latestRepo.name.toUpperCase()}`,
+              `STACK: ${(latestRepo.language || ghObj.langs[0]).toUpperCase()}`,
+              `UPDATED: ${mon} ${updDate.getFullYear()}`
+            ].join('\n'));
+          }
+
+          const impactPts = [];
+          if (totalStars > 0) impactPts.push(`${totalStars}+ GITHUB STARS EARNED`);
+          if (totalForks > 0) impactPts.push(`${totalForks}+ COMMUNITY FORKS`);
+          if (recentCommits > 0) impactPts.push(`${recentCommits}+ RECENT COMMITS PUSHED`);
+          if (recentPRs > 0) impactPts.push(`${recentPRs} PULL REQUESTS OPENED`);
+          if (impactPts.length > 0) achList.push(impactPts.slice(0, 3).join('\n'));
+
+          const commPts = [];
+          if (profile.followers > 0) commPts.push(`${profile.followers}+ GITHUB FOLLOWERS`);
+          if (profile.following > 0) commPts.push(`FOLLOWING ${profile.following} DEVS`);
+          commPts.push(`CODING ON GITHUB SINCE ${joinedYear}`);
+          achList.push(commPts.slice(0, 3).join('\n'));
+
+          state.achievements = achList.slice(0, 8).map((txt) => ({
+            text: txt, img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0
+          }));
+        }
+
+        syncInputsFromState();
+        currentT = 0;
+        isPlaying = true;
+        playPauseBtn.textContent = '⏸';
+        if (!silentFromUrl) showToast(`Loaded ${state.achievements.length} point-formatted slides for @${profile.login}!`);
+      } catch (err) {
+        if (!silentFromUrl) {
+          if (err.message === 'RATE_LIMIT') showToast('GitHub API rate limit hit — try again shortly!');
+          else showToast(`GitHub user "${user}" not found!`);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ Fetch GitHub';
+      }
+    }
+
+    document.getElementById('fetchGithubBtn').addEventListener('click', () => handleGithubFetch(false));
+    document.getElementById('githubUserInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleGithubFetch(false);
+    });
+
+    const PRESETS = {
+      ai: {
+        eyebrow: '2026 AI WRAPPED', title1: 'TRAINED MODELS.', title2: 'SHIPPED AGENTS.', footer: 'BUILDING THE FUTURE IN 2027.',
+        achs: [
+          'BUILT 4 LLM AGENTS\nSERVED 25,000+ ACTIVE USERS',
+          'KAGGLE MEDALIST 2026\nFINE-TUNED OPEN WEIGHT MODELS',
+          'CUT INFERENCE LATENCY BY 60%\nSHIPPED PRODUCTION RAG PIPELINE'
+        ]
+      },
+      sec: {
+        eyebrow: '2026 CYBER WRAPPED', title1: 'QUIET GRIND.', title2: 'LOUD PATCHES.', footer: 'BUILT IN SILENCE. ONTO 2027.',
+        achs: [
+          'SECURITY HALL OF FAME\nACKNOWLEDGED FOR CRITICAL REPORTS',
+          '300,000+ USERS PROTECTED\nPATCHED LIVE PORTAL VULNERABILITY',
+          'CLOUD CTF FINISHER\nMASTERED APPSEC & INFRA DEFENSE'
+        ]
+      },
+      student: {
+        eyebrow: '2026 CODER WRAPPED', title1: 'LATE NIGHTS.', title2: 'BIG RANK JUMPS.', footer: 'GRADUATING STRONGER IN 2027.',
+        achs: [
+          'SOLVED 450+ DSA PROBLEMS\nLEETCODE & CODEFORCES GRIND',
+          'TOP 1% NATIONAL CONTEST\nAMONG 500,000+ PARTICIPANTS',
+          '3 FULL-STACK APPS SHIPPED\nCLOUD CERTIFICATION CLEARED'
+        ]
+      },
+      founder: {
+        eyebrow: '2026 FOUNDER WRAPPED', title1: 'ZERO TO ONE.', title2: 'REAL TRACTION.', footer: 'SCALING 10X IN 2027.',
+        achs: [
+          'LAUNCHED 2 MICRO-SAAS\nBUILT FROM SCRATCH IN 2026',
+          '15,000+ ORGANIC USERS\nZERO PAID ADS SPENT',
+          'FIRST ₹5L+ REVENUE MILESTONE\n99.9% PRODUCTION UPTIME'
+        ]
+      }
+    };
+
+    document.querySelectorAll('.preset-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const p = PRESETS[pill.dataset.preset];
+        state.eyebrow = p.eyebrow;
+        state.title1 = p.title1;
+        state.title2 = p.title2;
+        state.footer = p.footer;
+        state.achievements = p.achs.map((txt) => ({ text: txt, img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 }));
+        syncInputsFromState();
+        currentT = 0;
+        isPlaying = true;
+        playPauseBtn.textContent = '⏸';
+        showToast('Loaded starter preset—edit points or add your own!');
+      });
+    });
+
+    // ---------- Preview Loop & Synced Music ----------
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewCtx = previewCanvas.getContext('2d');
+    const slider = document.getElementById('timelineSlider');
+    const timeLabel = document.getElementById('timeLabel');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const syncMusicBtn = document.getElementById('syncMusicBtn');
+
+    let isPlaying = true;
+    let isExporting = false;
+    let syncMusicOn = false;
+    let currentT = 0;
+    let lastTick = performance.now();
+
+    const getDurationMs = () => Number(document.getElementById('durSelect').value) || 30000;
+
+    function stopSyncedMusic() {
+      syncMusicOn = false;
+      syncMusicBtn.textContent = '🔇';
+      syncMusicBtn.classList.remove('active');
+      if (playingPreviewId === 'sync') {
+        sharedAudio.pause();
+        playingPreviewId = null;
+      }
+    }
+
+    syncMusicBtn.addEventListener('click', () => {
+      const srcUrl = state.musicMode === 'itunes' && state.selectedItunesSong
+        ? state.selectedItunesSong.previewUrl
+        : (state.musicMode === 'upload' && state.uploadedAudioUrl ? state.uploadedAudioUrl : '');
+
+      if (!srcUrl) return showToast('Select an iTunes song or upload an MP3 first!');
+
+      if (syncMusicOn) {
+        stopSyncedMusic();
+      } else {
+        syncMusicOn = true;
+        syncMusicBtn.textContent = '🔊';
+        syncMusicBtn.classList.add('active');
+        playingPreviewId = 'sync';
+        if (isPlaying) playAudioInstant(srcUrl, state.musicTrimStart);
+        updateItunesButtonStates();
+      }
+    });
+
+    function tick(now) {
+      const dt = now - lastTick;
+      lastTick = now;
+      if (!isExporting) {
+        const durMs = getDurationMs();
+        if (isPlaying) {
+          currentT += dt / durMs;
+          if (currentT > 1) currentT = 0;
+          slider.value = Math.round(currentT * 1000);
+        }
+        timeLabel.textContent = `${(currentT * (durMs / 1000)).toFixed(1)}s / ${Math.round(durMs / 1000)}s`;
+        renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, currentT);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? '⏸' : '▶';
+      if (syncMusicOn && playingPreviewId === 'sync') {
+        if (isPlaying) sharedAudio.play().catch(() => {});
+        else sharedAudio.pause();
+      }
+    });
+
+    slider.addEventListener('input', (e) => {
+      currentT = Number(e.target.value) / 1000;
+      isPlaying = false;
+      playPauseBtn.textContent = '▶';
+      if (syncMusicOn) sharedAudio.pause();
+    });
+
+    // ---------- Shareable URL (Works 100% Natively on Netlify via URL Encoding!) ----------
+    document.getElementById('shareLinkBtn').addEventListener('click', async () => {
+      const payload = {
+        tpl: state.template,
+        ps: pointStyleIdx,
+        gh: state.github ? state.github.login : '',
+        e: state.eyebrow,
+        h: state.handle,
+        t1: state.title1,
+        t2: state.title2,
+        f: state.footer,
+        a: state.achievements.map((x) => x.text).filter(Boolean)
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const base = (location.origin && location.origin !== 'null')
+        ? `${location.origin}${location.pathname}`
+        : location.href.split('?')[0];
+      const shareUrl = `${base}?w=${encoded}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Shareable Wrapped URL copied! (Works on Netlify without DB)');
+      } catch {
+        prompt('Copy your Wrapped link:', shareUrl);
+      }
+    });
+
+    document.getElementById('copyCaptionBtn').addEventListener('click', async () => {
+      const d = getActiveData();
+      const dna = computeDevArchetype(d);
+      const bullets = d.achs.map((a, i) => `${i + 1}. ${splitIntoPoints(a.text).join(' • ')}`).join('\n');
+      const scoreLine = dna.grindScore ? `\n🧬 2026 Dev DNA: ${dna.title} (${dna.tier} • ${dna.grindScore}/100)` : '';
+      const caption = `${d.eyebrow} ⚡\n${d.title1} ${d.title2}\n\n${bullets}${scoreLine}\n\n${d.footer}\n\n#2026Wrapped #TechWrapped #BuildInPublic`;
+      try {
+        await navigator.clipboard.writeText(caption);
+        showToast('Viral LinkedIn/Reels caption copied!');
+      } catch {
+        prompt('Copy your post caption:', caption);
+      }
+    });
+
+    // ---------- Audio Mixer & High-Bitrate Export ----------
+    async function buildExportAudioStream(durationSec) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (state.musicMode === 'none') return null;
+
+      const tStart = Math.max(0, state.musicTrimStart || 0);
+      const tEnd = Math.max(tStart + 2, state.musicTrimEnd || 30);
+
+      if (state.musicMode === 'upload' && state.uploadedAudioBuffer) {
+        const audioCtx = new AudioCtx();
+        const dest = audioCtx.createMediaStreamDestination();
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.85;
+        gain.connect(dest);
+        const src = audioCtx.createBufferSource();
+        src.buffer = state.uploadedAudioBuffer;
+        src.loop = true;
+        src.loopStart = Math.min(tStart, state.uploadedAudioBuffer.duration - 1);
+        src.loopEnd = Math.min(tEnd, state.uploadedAudioBuffer.duration);
+        src.connect(gain);
+        src.start(0, src.loopStart);
+        return { audioCtx, stream: dest.stream, note: '' };
+      }
+
+      if (state.musicMode === 'itunes' && state.selectedItunesSong) {
+        try {
+          const resp = await fetch(state.selectedItunesSong.previewUrl, { mode: 'cors' });
+          const buf = await resp.arrayBuffer();
+          const audioCtx = new AudioCtx();
+          const decoded = await audioCtx.decodeAudioData(buf);
+          const dest = audioCtx.createMediaStreamDestination();
+          const src = audioCtx.createBufferSource();
+          src.buffer = decoded;
+          src.loop = true;
+          src.loopStart = Math.min(tStart, decoded.duration - 1);
+          src.loopEnd = Math.min(tEnd, decoded.duration);
+          src.connect(dest);
+          src.start(0, src.loopStart);
+          return { audioCtx, stream: dest.stream, note: '' };
+        } catch (err) {
+          return { audioCtx: null, stream: null, note: 'iTunes CDN blocked direct audio embedding (CORS); exported crisp video! Use "Upload Full MP3" to embed music directly.' };
+        }
+      }
+
+      if (state.musicMode === 'synth') {
+        const audioCtx = new AudioCtx();
+        const dest = audioCtx.createMediaStreamDestination();
+        const master = audioCtx.createGain();
+        master.gain.value = 0.22;
+        master.connect(dest);
+        const bass = [55, 55, 65.41, 73.42, 65.41, 55, 82.41, 73.42];
+        const step = 0.5;
+        const now = audioCtx.currentTime;
+        for (let tm = 0, i = 0; tm < durationSec; tm += step, i++) {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          const flt = audioCtx.createBiquadFilter();
+          osc.type = i % 2 === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(bass[i % bass.length], now + tm);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(i % 4 === 0 ? 780 : 440, now + tm);
+          g.gain.setValueAtTime(0.001, now + tm);
+          g.gain.exponentialRampToValueAtTime(0.6, now + tm + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + tm + step * 0.9);
+          osc.connect(flt); flt.connect(g); g.connect(master);
+          osc.start(now + tm); osc.stop(now + tm + step);
+        }
+        return { audioCtx, stream: dest.stream, note: '' };
+      }
+      return null;
+    }
+
+    document.getElementById('downloadVideoBtn').addEventListener('click', async () => {
+      if (isExporting) return;
+      const hasAny = state.achievements.some((a) => a.text.trim().length > 0 || a.img) || state.github;
+      if (!hasAny && !confirm('No achievements added yet — export preview placeholder video?')) return;
+
+      stopSyncedMusic();
+      sharedAudio.pause();
+      await document.fonts.ready;
+
+      const [dims, bpsStr] = document.getElementById('resSelect').value.split('@');
+      const [resW, resH] = dims.split('x').map(Number);
+      const bitrate = Number(bpsStr) || 18_000_000;
+      const durationMs = getDurationMs();
+
+      const recCanvas = document.createElement('canvas');
+      recCanvas.width = resW;
+      recCanvas.height = resH;
+      const recCtx = recCanvas.getContext('2d', { alpha: false });
+      recCtx.imageSmoothingEnabled = true;
+      recCtx.imageSmoothingQuality = 'high';
+
+      const overlay = document.getElementById('progressOverlay');
+      const fill = document.getElementById('progressFill');
+      const progressText = document.getElementById('progressText');
+      const dlBtn = document.getElementById('downloadVideoBtn');
+
+      isExporting = true;
+      dlBtn.disabled = true;
+      overlay.classList.add('show');
+      fill.style.width = '0%';
+      progressText.textContent = 'Preparing audio & canvas...';
+
+      const audioObj = await buildExportAudioStream(durationMs / 1000 + 0.5);
+      const videoStream = recCanvas.captureStream(30);
+      const combinedStream = (audioObj && audioObj.stream)
+        ? new MediaStream([...videoStream.getVideoTracks(), ...audioObj.stream.getAudioTracks()])
+        : videoStream;
+
+      const mimeCandidates = [
+        'video/mp4;codecs=avc1.640028,mp4a.40.2',
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp9',
+        'video/webm;codecs=h264',
+        'video/webm;codecs=vp8',
+        'video/webm'
+      ];
+      const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+      const chunks = [];
+      const recorder = new MediaRecorder(
+        combinedStream,
+        mimeType ? { mimeType, videoBitsPerSecond: bitrate } : { videoBitsPerSecond: bitrate }
+      );
+
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      recorder.onstop = () => {
+        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+        const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `2026-tech-wrapped-${state.template}-${durationMs / 1000}s.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        if (audioObj && audioObj.audioCtx) audioObj.audioCtx.close().catch(() => {});
+        if (audioObj && audioObj.note) document.getElementById('exportNote').textContent = audioObj.note;
+
+        isExporting = false;
+        dlBtn.disabled = false;
+        overlay.classList.remove('show');
+        currentT = 0;
+        isPlaying = true;
+        playPauseBtn.textContent = '⏸';
+        showToast('Video downloaded! Copy caption or share link 🚀');
+      };
+
+      renderFrame(recCtx, resW, resH, 0);
+      recorder.start(2000);
+      const startTime = performance.now();
+
+      function stepExport(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+
+        renderFrame(recCtx, resW, resH, t);
+        renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, t);
+
+        const pct = Math.round(t * 100);
+        fill.style.width = pct + '%';
+        progressText.textContent = `${pct}% (${Math.round(elapsed / 1000)}s / ${durationMs / 1000}s) — ${resW}×${resH}`;
+
+        if (elapsed < durationMs) {
+          requestAnimationFrame(stepExport);
+        } else {
+          setTimeout(() => recorder.stop(), 220);
+        }
+      }
+      requestAnimationFrame(stepExport);
+    });
+
+    document.getElementById('downloadPngBtn').addEventListener('click', async () => {
+      await document.fonts.ready;
+      const { slides } = buildSlidePlan();
+      const summary = slides.find((s) => s.type === 'summary') || slides[slides.length - 1];
+      const snapT = (summary.start + summary.end) / 2;
+
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1920;
+      renderFrame(c.getContext('2d'), 1080, 1920, snapT);
+
+      try {
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = `2026-tech-wrapped-${state.template}.png`;
+        a.click();
+        showToast('Summary PNG saved!');
+      } catch (e) {
+        showToast('PNG blocked by external image CORS — disconnect avatar or upload image locally.');
+      }
+    });
+
+    // ---------- Bindings & Fresh Reload Behavior ----------
+    document.querySelectorAll('.tpl-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tpl-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.template = btn.dataset.tpl;
+      });
+    });
+
+    const bind = (id, key) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state[key] = e.target.value;
+      });
+    };
+    bind('eyebrowInput', 'eyebrow');
+    bind('handleInput', 'handle');
+    bind('title1Input', 'title1');
+    bind('title2Input', 'title2');
+    bind('footerInput', 'footer');
+
+    document.getElementById('watermarkToggle').addEventListener('change', (e) => {
+      state.showWatermark = e.target.checked;
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      state.eyebrow = ''; state.handle = ''; state.title1 = ''; state.title2 = ''; state.footer = '';
+      state.github = null;
+      state.achievements = [
+        { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+        { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+        { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 }
+      ];
+      document.getElementById('githubUserInput').value = '';
+      syncInputsFromState();
+      currentT = 0;
+      history.replaceState(null, '', location.pathname);
+      showToast('Fresh slate ready!');
+    });
+
+    (function initLoad() {
+      const params = new URLSearchParams(location.search);
+      const w = params.get('w');
+      if (!w) return;
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(w))));
+        if (parsed.tpl) state.template = parsed.tpl;
+        if (typeof parsed.ps === 'number') pointStyleIdx = parsed.ps % POINT_STYLES.length;
+        state.eyebrow = parsed.e || '';
+        state.handle = parsed.h || '';
+        state.title1 = parsed.t1 || '';
+        state.title2 = parsed.t2 || '';
+        state.footer = parsed.f || '';
+        if (Array.isArray(parsed.a) && parsed.a.length > 0) {
+          state.achievements = parsed.a.map((txt) => ({ text: txt, img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 }));
+        }
+        document.querySelectorAll('.tpl-btn').forEach((b) => b.classList.toggle('active', b.dataset.tpl === state.template));
+        if (parsed.gh) {
+          document.getElementById('githubUserInput').value = parsed.gh;
+          handleGithubFetch(true);
+        }
+      } catch {}
+    })();
+
+    updatePointStyleBtn();
+    syncInputsFromState();
+    document.fonts.ready.then(() => {
+      lastTick = performance.now();
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
