@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WrapStack Pro — 2026 Tech &amp; GitHub Wrapped Video Studio</title>
-  <meta name="description" content="Turn your 2026 Tech Achievements & GitHub Stats into a viral 9:16 Spotify Wrapped style video with Dev DNA Reveal." />
+  <meta name="description" content="Turn your 2026 Tech Achievements & GitHub Stats into a viral 9:16 Spotify Wrapped style MP4 video in seconds." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322ff66'/%3E%3Cstop offset='50%25' stop-color='%2300f0ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307090f'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M14 21 L22 45 L32 25 L42 45 L50 21' fill='none' stroke='url(%23g)' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='15' r='4' fill='%2322ff66'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -142,13 +142,14 @@
       gap: 10px;
     }
 
-    .gh-row { display: flex; gap: 8px; }
+    .gh-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gh-row input[type="text"] { flex: 1; min-width: 180px; }
     .gh-btn {
       background: linear-gradient(135deg, var(--green), #00e5ff);
       color: #030605;
       border: none;
       border-radius: 10px;
-      padding: 0 16px;
+      padding: 10px 15px;
       font-family: 'Outfit', sans-serif;
       font-weight: 800;
       font-size: 12.5px;
@@ -156,6 +157,12 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .gh-btn.sample {
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.55);
+    }
+    .gh-btn.sample:hover { background: rgba(168, 85, 247, 0.3); }
     .gh-btn:disabled { opacity: 0.6; cursor: wait; }
 
     .gh-profile-card {
@@ -198,18 +205,18 @@
 
     .gh-stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
     }
     .gh-stat-pill {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 6px 6px;
       text-align: center;
     }
-    .gh-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 13px; color: var(--green); }
-    .gh-stat-lbl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
+    .gh-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 12.5px; color: var(--green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gh-stat-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; }
 
     .gh-projects-row {
       display: grid;
@@ -730,7 +737,7 @@
       padding: 11px 12px;
       font-family: 'Outfit', sans-serif;
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -739,11 +746,16 @@
     }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary {
-      grid-column: span 2;
       background: linear-gradient(135deg, var(--green), #00e5ff);
       color: #030605;
-      font-size: 15px;
+      font-size: 13.5px;
       box-shadow: 0 8px 28px rgba(34, 255, 102, 0.25);
+    }
+    .btn-share {
+      background: linear-gradient(135deg, #a855f7, #00f0ff);
+      color: #ffffff;
+      font-size: 13.5px;
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.25);
     }
     .btn-secondary {
       background: var(--panel-2);
@@ -846,14 +858,15 @@
 
   <main class="studio">
     <section class="editor">
-      <!-- Dynamic GitHub Account Showcase -->
+      <!-- Dynamic GitHub Account Showcase + 1-Click Sample -->
       <div class="viral-import-box">
         <div class="section-head" style="margin-bottom:0;">
-          <div class="section-title" style="color:var(--cyan);">⚡ Connect Any GitHub Account (Avatar, Projects, Stack &amp; Commits)</div>
+          <div class="section-title" style="color:var(--cyan);">⚡ Connect Any GitHub Account (Avatar, Annual Heatmap, Streak &amp; Projects)</div>
         </div>
         <div class="gh-row">
-          <input type="text" id="githubUserInput" placeholder="Enter any GitHub username or URL (e.g. username or https://github.com/username)" />
+          <input type="text" id="githubUserInput" placeholder="Enter GitHub username or URL (e.g. username)" />
           <button class="gh-btn" id="fetchGithubBtn">⚡ Fetch GitHub</button>
+          <button class="gh-btn sample" id="trySampleBtn" title="Load a sample developer wrap in 1 click">✨ Try Sample</button>
         </div>
 
         <div class="gh-profile-card" id="ghProfileCard">
@@ -867,8 +880,9 @@
           </div>
           <div class="gh-stats-grid">
             <div class="gh-stat-pill"><div class="gh-stat-val" id="ghReposVal">0</div><div class="gh-stat-lbl">Repos</div></div>
+            <div class="gh-stat-pill"><div class="gh-stat-val" id="ghCommitsVal">0</div><div class="gh-stat-lbl">Yr Commits</div></div>
+            <div class="gh-stat-pill"><div class="gh-stat-val" id="ghStreakVal">0d</div><div class="gh-stat-lbl">Max Streak</div></div>
             <div class="gh-stat-pill"><div class="gh-stat-val" id="ghStarsVal">0</div><div class="gh-stat-lbl">Stars</div></div>
-            <div class="gh-stat-pill"><div class="gh-stat-val" id="ghFollowersVal">0</div><div class="gh-stat-lbl">Followers</div></div>
             <div class="gh-stat-pill"><div class="gh-stat-val" id="ghLangVal">CODE</div><div class="gh-stat-lbl">Top Stack</div></div>
           </div>
           <div class="gh-projects-row">
@@ -1007,14 +1021,14 @@
         <div id="mtab-upload" style="display:none;">
           <div class="upload-music-box">
             <div style="font-size: 12px; color: var(--muted);">
-              Upload any full MP3, M4A, or WAV song — <b>100% embedded into your video</b> &amp; cut any part (0:00 to end) with the waveform trimmer!
+              Upload any full MP3, M4A, or WAV song — <b>100% embedded into your MP4 video</b> &amp; cut any part (0:00 to end) with the waveform trimmer!
             </div>
             <input type="file" id="musicUploadInput" accept="audio/*" style="font-size: 12px;" />
           </div>
         </div>
 
         <div id="mtab-synth" style="display:none; font-size:12px; color:var(--muted); background:var(--panel-2); padding:12px; border-radius:10px;">
-          🎹 Built-in 128 BPM Synthwave bassline will automatically generate and mix into your video export.
+          🎹 Built-in 128 BPM Synthwave bassline will automatically generate and mix into your offline MP4 export.
         </div>
 
         <div id="mtab-none" style="display:none; font-size:12px; color:var(--muted); background:var(--panel-2); padding:12px; border-radius:10px;">
@@ -1025,7 +1039,7 @@
       <!-- 5. Duration & Export -->
       <div>
         <div class="section-head">
-          <div class="section-title">5. Duration, Clarity &amp; Export</div>
+          <div class="section-title">5. Duration, Clarity &amp; Fast Offline MP4 Export</div>
         </div>
         <div class="export-options">
           <div class="field">
@@ -1040,9 +1054,9 @@
           <div class="field">
             <label>Clarity &amp; Resolution</label>
             <select id="resSelect">
-              <option value="1080x1920@18000000">1080×1920 Ultra Crisp (18 Mbps)</option>
-              <option value="1080x1920@12000000">1080×1920 Balanced (12 Mbps)</option>
-              <option value="720x1280@10000000">720×1280 Fast (10 Mbps)</option>
+              <option value="1080x1920@14000000">1080×1920 Ultra Crisp (14 Mbps)</option>
+              <option value="1080x1920@8000000">1080×1920 Balanced (8 Mbps)</option>
+              <option value="720x1280@6000000">720×1280 Fast (6 Mbps)</option>
             </select>
           </div>
           <label class="toggle-box" title="Show tiny WrapStack badge in video footer">
@@ -1055,8 +1069,7 @@
 
     <!-- Right Preview -->
     <aside class="preview-col">
-      <!-- Dynamic Signature Feature Live Strip -->
-      <div class="dna-live-strip" title="Calculated dynamically from your real stats & revealed on Outro Slide!">
+      <div class="dna-live-strip" title="Calculated dynamically from your real stats & annual commits!">
         <span class="dna-title" id="dnaStripTitle">🧬 2026 DEV DNA: AWAITING STATS</span>
         <span class="dna-score" id="dnaStripScore">--/100</span>
       </div>
@@ -1064,11 +1077,11 @@
       <div class="canvas-shell">
         <canvas id="previewCanvas" width="720" height="1280"></canvas>
         <div class="progress-overlay" id="progressOverlay">
-          <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 18px;">Exporting Crisp Video...</div>
+          <div id="progressHeading" style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 18px;">Fast Offline MP4 Render...</div>
           <div class="progress-bar-wrap">
             <div class="progress-bar-fill" id="progressFill"></div>
           </div>
-          <div id="progressText" style="font-size: 12.5px; color: #8b93a7;">0% — Keep this tab active</div>
+          <div id="progressText" style="font-size: 12.5px; color: #8b93a7;">0% — Encoding frames</div>
         </div>
       </div>
 
@@ -1080,13 +1093,14 @@
       </div>
 
       <div class="actions">
-        <button class="btn btn-primary" id="downloadVideoBtn">⬇ Download Crisp 9:16 Video</button>
+        <button class="btn btn-primary" id="downloadVideoBtn">⬇ Download MP4</button>
+        <button class="btn btn-share" id="shareVideoBtn">📤 Share Video</button>
         <button class="btn btn-secondary" id="downloadPngBtn">🖼 Save PNG</button>
-        <button class="btn btn-secondary" id="copyCaptionBtn">📋 Copy Post Caption</button>
+        <button class="btn btn-secondary" id="copyCaptionBtn">📋 Copy Caption</button>
       </div>
 
       <p class="hint" id="exportNote">
-        Dev DNA &amp; Grind Score adapt strictly to your real GitHub stats &amp; achievements. Share Link works natively on Netlify via URL encoding!
+        WebCodecs exports 15s–60s MP4 offline in seconds (with automatic MediaRecorder fallback). Touch-ready trimmer + Mobile Share supported!
       </p>
     </aside>
   </main>
@@ -1131,7 +1145,7 @@
       <div class="wave-box">
         <canvas id="trimWaveCanvas" width="560" height="120"></canvas>
         <div style="font-size:10.5px; color:var(--muted); text-align:center; margin-top:6px;">
-          👆 Drag the green edges or slide the box left/right to pick your exact part!
+          👆 Drag the green edges or slide the box left/right (Touch &amp; Mouse supported)
         </div>
       </div>
 
@@ -1180,7 +1194,7 @@
         { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
         { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 }
       ],
-      github: null,
+      github: null, // { login, name, avatarUrl, avatarImg, repos, activeThisYear, stars, followers, recentCommits, langs, bestRepo, latestRepo, joinedYear, contrib: { annualCommits, longestStreak, heatmapLevels } }
       musicMode: 'itunes',
       selectedItunesSong: null,
       uploadedAudioBuffer: null,
@@ -1191,13 +1205,26 @@
       musicTotalDur: 30
     };
 
+    let lastExportedFile = null;
+    let lastExportSignature = '';
+
+    const getStateSignature = () => JSON.stringify({
+      t: state.template, p: pointStyleIdx, e: state.eyebrow, h: state.handle,
+      t1: state.title1, t2: state.title2, f: state.footer, w: state.showWatermark,
+      a: state.achievements.map((x) => [x.text, x.imgName, x.fit, x.zoom, x.panX, x.panY]),
+      g: state.github ? state.github.login : '',
+      m: [state.musicMode, state.selectedItunesSong?.trackId, state.uploadedAudioFileName, state.musicTrimStart, state.musicTrimEnd],
+      d: document.getElementById('durSelect').value,
+      r: document.getElementById('resSelect').value
+    });
+
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2900);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3100);
     }
 
     const fmtTime = (sec) => {
@@ -1230,7 +1257,6 @@
       if (!words.length) return [''];
       const lines = [];
       let cur = '';
-
       const pushWord = (word) => {
         if (ctx.measureText(word).width <= maxWidth) {
           if (!cur) { cur = word; return; }
@@ -1247,7 +1273,6 @@
           cur = chunk;
         }
       };
-
       words.forEach(pushWord);
       if (cur) lines.push(cur);
       return lines;
@@ -1329,7 +1354,72 @@
       ctx.textBaseline = 'middle';
     }
 
-    // ---------- Strict Merit-Based 2026 Dev DNA & Grind Score ("Auukat ke hisaab se!") ----------
+    // ---------- 20-Week Real GitHub Contribution Heatmap Renderer (Styled for All 5 Templates!) ----------
+    function drawRealHeatmapBox(ctx, contrib, boxX, boxY, boxW, boxH, tpl, PAL, u, animP) {
+      const levels = contrib.heatmapLevels || [];
+      const cols = 20, rows = 7;
+      const radius = tpl === 'editorial' ? 0 : (tpl === 'cyber' ? 10 * u : 24 * u);
+
+      ctx.save();
+      drawRoundRect(ctx, boxX, boxY, boxW, boxH, radius);
+      ctx.fillStyle = tpl === 'editorial' ? '#ffffff' : (tpl === 'cyber' ? 'rgba(4,20,12,0.92)' : 'rgba(13,16,26,0.88)');
+      ctx.fill();
+      ctx.strokeStyle = tpl === 'editorial' ? '#111111' : (tpl === 'cyber' ? PAL.a1 : 'rgba(255,255,255,0.16)');
+      ctx.lineWidth = tpl === 'editorial' ? 3 * u : 2 * u;
+      ctx.stroke();
+
+      // Header inside heatmap box
+      ctx.font = `800 ${20 * u}px "${PAL.fontB}", sans-serif`;
+      ctx.fillStyle = tpl === 'editorial' ? '#111111' : PAL.a2;
+      ctx.textAlign = 'left';
+      ctx.fillText(`${contrib.annualCommits.toLocaleString()} ANNUAL COMMITS`, boxX + 26 * u, boxY + 34 * u);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = PAL.a1;
+      ctx.fillText(`🔥 ${contrib.longestStreak}D STREAK`, boxX + boxW - 26 * u, boxY + 34 * u);
+      ctx.textAlign = 'left';
+
+      // Grid area
+      const gridPadX = 24 * u;
+      const gridTop = boxY + 58 * u;
+      const gridW = boxW - gridPadX * 2;
+      const gridH = boxH - 76 * u;
+      const gap = 5 * u;
+      const cellW = (gridW - gap * (cols - 1)) / cols;
+      const cellH = (gridH - gap * (rows - 1)) / rows;
+      const cell = Math.min(cellW, cellH);
+      const startX = boxX + (boxW - (cell * cols + gap * (cols - 1))) / 2;
+      const startY = gridTop + Math.max(0, (gridH - (cell * rows + gap * (rows - 1))) / 2);
+
+      const paletteColors = tpl === 'editorial'
+        ? ['rgba(17,17,17,0.08)', 'rgba(255,59,48,0.32)', 'rgba(255,59,48,0.58)', 'rgba(255,59,48,0.82)', '#ff3b30']
+        : tpl === 'bento'
+        ? ['rgba(255,255,255,0.06)', 'rgba(245,196,81,0.28)', 'rgba(245,196,81,0.52)', 'rgba(245,196,81,0.78)', '#f5c451']
+        : tpl === 'spatial'
+        ? ['rgba(255,255,255,0.07)', 'rgba(56,189,248,0.3)', 'rgba(139,92,246,0.6)', 'rgba(255,46,147,0.8)', '#ff2e93']
+        : ['rgba(255,255,255,0.06)', 'rgba(34,255,102,0.25)', 'rgba(34,255,102,0.5)', 'rgba(34,255,102,0.78)', '#22ff66'];
+
+      const maxCols = Math.ceil(cols * clamp01(animP * 1.25));
+      for (let c = 0; c < maxCols; c++) {
+        for (let r = 0; r < rows; r++) {
+          const idx = c * rows + r;
+          const lvl = levels[idx] !== undefined ? levels[idx] : 0;
+          ctx.fillStyle = paletteColors[Math.max(0, Math.min(4, lvl))];
+          drawRoundRect(
+            ctx,
+            startX + c * (cell + gap),
+            startY + r * (cell + gap),
+            cell,
+            cell,
+            tpl === 'editorial' ? 0 : Math.max(2 * u, cell * 0.22)
+          );
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    // ---------- Merit-Based 2026 Dev DNA & Grind Score (Includes Annual Commits!) ----------
     function computeDevArchetype(data) {
       if (data.isPlaceholderMode) {
         return { title: 'AWAITING STATS', badge: 'ENTER YOUR WINS', grindScore: null, tier: 'UNRANKED' };
@@ -1339,7 +1429,6 @@
       const ghLangs = state.github ? state.github.langs.join(' ').toLowerCase() : '';
       const combined = rawText + ' ' + ghLangs;
 
-      // Strict word-boundary checks so "html"/"main" don't falsely trigger AI/ML!
       const countHits = (re) => (combined.match(re) || []).length;
       const secScore   = countHits(/\b(security|bug|bounty|ctf|hack|patch|patched|vuln|vulnerability|hall of fame|cyber|cybersec|cve|pentest|appsec|infosec)\b/g) * 3;
       const aiScore    = countHits(/\b(ai|ml|llm|llms|gpt|neural|kaggle|pytorch|tensorflow|langchain|agent|agents|rag|deep learning|data science|python)\b/g) * 2.5;
@@ -1350,33 +1439,36 @@
       const polyScore  = state.github && state.github.langs.length >= 3 ? 4 : 0;
 
       const archetypes = [
-        { v: secScore,   title: 'SHADOW SENTINEL',        badge: 'CYBER DEFENDER' },
-        { v: aiScore,    title: 'NEURAL ARCHITECT',       badge: 'AI / DATA BUILDER' },
-        { v: cloudScore, title: 'CLOUD TITAN',            badge: 'INFRA ENGINEER' },
-        { v: rankScore,  title: 'ARENA CONQUEROR',        badge: 'COMPETITIVE ELITE' },
-        { v: prodScore,  title: 'PRODUCT ALCHEMIST',      badge: 'SAAS / APP FOUNDER' },
-        { v: ossScore,   title: 'OPEN SOURCE FORGEMASTER',badge: 'CODE CONTRIBUTOR' },
-        { v: polyScore,  title: 'POLYGLOT WIZARD',        badge: 'MULTI-STACK DEV' }
+        { v: secScore,   title: 'SHADOW SENTINEL',         badge: 'CYBER DEFENDER' },
+        { v: aiScore,    title: 'NEURAL ARCHITECT',        badge: 'AI / DATA BUILDER' },
+        { v: cloudScore, title: 'CLOUD TITAN',             badge: 'INFRA ENGINEER' },
+        { v: rankScore,  title: 'ARENA CONQUEROR',         badge: 'COMPETITIVE ELITE' },
+        { v: prodScore,  title: 'PRODUCT ALCHEMIST',       badge: 'SAAS / APP FOUNDER' },
+        { v: ossScore,   title: 'OPEN SOURCE FORGEMASTER', badge: 'CODE CONTRIBUTOR' },
+        { v: polyScore,  title: 'POLYGLOT WIZARD',         badge: 'MULTI-STACK DEV' }
       ].sort((a, b) => b.v - a.v);
 
-      // Compute Merit Grind Score (15 to 99 strictly earned!)
-      let score = 18;
+      let score = 16;
       const realFilledCount = state.achievements.filter((a) => a.text.trim().length > 0 || a.img).length;
-      score += Math.min(24, realFilledCount * 4);
+      score += Math.min(22, realFilledCount * 3.5);
       const photoCount = state.achievements.filter((a) => Boolean(a.img)).length;
-      score += Math.min(8, photoCount * 3);
+      score += Math.min(7, photoCount * 3);
 
-      // Quantified big impact bonus from text (1000+, 10k+, 100k+, Hall of Fame, Winner, Certified)
       const impactMatches = countHits(/\b(\d{4,}|\d+k\+?|\d+m\+?|hall of fame|winner|medalist|certified|az-104|aws|rank|air)\b/gi);
-      score += Math.min(20, impactMatches * 4);
+      score += Math.min(18, impactMatches * 3.5);
 
       if (state.github) {
         const g = state.github;
-        score += Math.min(10, Math.round(g.repos * 0.45));
-        score += Math.min(8, (g.activeThisYear || 0) * 1.2);
-        score += g.stars >= 500 ? 15 : g.stars >= 100 ? 12 : g.stars >= 25 ? 9 : g.stars >= 5 ? 5 : g.stars > 0 ? 2 : 0;
-        score += Math.min(5, Math.round(Math.log2(g.followers + 1) * 0.9));
-        score += Math.min(4, Math.floor((g.recentCommits || 0) / 5));
+        score += Math.min(9, Math.round(g.repos * 0.4));
+        score += Math.min(7, (g.activeThisYear || 0) * 1.1);
+        score += g.stars >= 500 ? 14 : g.stars >= 100 ? 11 : g.stars >= 25 ? 8 : g.stars >= 5 ? 5 : g.stars > 0 ? 2 : 0;
+        score += Math.min(5, Math.round(Math.log2(g.followers + 1) * 0.85));
+        if (g.contrib) {
+          const ac = g.contrib.annualCommits || 0;
+          const st = g.contrib.longestStreak || 0;
+          score += ac >= 1000 ? 12 : ac >= 500 ? 9 : ac >= 200 ? 6 : ac >= 50 ? 3 : 1;
+          score += st >= 30 ? 6 : st >= 14 ? 4 : st >= 5 ? 2 : 0;
+        }
       }
 
       const grindScore = Math.max(22, Math.min(99, Math.round(score)));
@@ -1413,7 +1505,7 @@
 
     function detectTechCategory(text) {
       const s = (text || '').toLowerCase();
-      if (/(github|repo|open source|contribution|commit|fork|push)/.test(s)) return 'github';
+      if (/(github|repo|open source|contribution|commit|fork|push|streak)/.test(s)) return 'github';
       if (/(security|bug|ctf|hack|patch|vuln|hall of fame|cyber|auth|cve|pentest|protect)/.test(s)) return 'security';
       if (/\b(ai|ml|llm|gpt|model|neural|kaggle|agent|rag|deep|data|vision)\b/.test(s)) return 'ai';
       if (/(cloud|azure|aws|gcp|docker|k8s|kubernetes|devops|server|infra|linux|deploy)/.test(s)) return 'cloud';
@@ -1609,9 +1701,9 @@
       const achs = filled.length > 0
         ? filled
         : [
-            { text: 'ADD YOUR 2026 ACHIEVEMENTS\nOR CONNECT ANY GITHUB PROFILE', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 },
-            { text: 'USE BULLET OR NUMBERED POINTS\nNUMBERS LIKE 100K+ AUTO-GLOW', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 },
-            { text: 'SELECT ANY SONG & TRIM LIKE INSTA\nREVEAL YOUR 2026 DEV DNA AT END', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 }
+            { text: 'ADD YOUR 2026 ACHIEVEMENTS\nOR CLICK "⚡ TRY SAMPLE" ABOVE', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+            { text: 'CONNECT GITHUB FOR ANNUAL HEATMAP\nNUMBERS LIKE 100K+ AUTO-GLOW', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+            { text: 'EXPORT FAST OFFLINE MP4 IN SECONDS\nREVEAL YOUR 2026 DEV DNA AT END', img: null, fit: 'cover', zoom: 1, panX: 0, panY: 0 }
           ];
 
       return {
@@ -1632,7 +1724,7 @@
         slides.push({ type: 'ach', ach, index: idx, totalAch: data.achs.length, weight: 1.4 });
       });
       if (data.achs.length >= 2) slides.push({ type: 'summary', weight: 1.25 });
-      slides.push({ type: 'outro', weight: 1.2 });
+      slides.push({ type: 'outro', weight: 1.3 });
 
       const total = slides.reduce((a, b) => a + b.weight, 0);
       let c = 0;
@@ -1897,6 +1989,7 @@
         const shiftY = (1 - enterP) * 44 * u;
         ctx.translate(0, shiftY);
         const cardW = W - padX * 2;
+        const showRealHeatmap = !ach.img && index === 0 && state.github && state.github.contrib;
 
         if (tpl === 'editorial') {
           ctx.fillStyle = 'rgba(17,17,17,0.06)';
@@ -1906,6 +1999,8 @@
           const boxX = padX, boxY = 300 * u, boxW = cardW, boxH = 680 * u;
           if (ach.img) {
             drawAlignedImageInBox(ctx, ach, boxX, boxY, boxW, boxH, 0, '#111111', u, '#e7e0d4');
+          } else if (showRealHeatmap) {
+            drawRealHeatmapBox(ctx, state.github.contrib, boxX, boxY + 120 * u, boxW, 440 * u, tpl, PAL, u, enterP);
           } else {
             ctx.fillStyle = '#111111';
             ctx.fillRect(boxX, boxY, boxW, boxH);
@@ -1955,6 +2050,8 @@
           const botY = 855 * u, botH = 840 * u;
           if (ach.img) {
             drawAlignedImageInBox(ctx, ach, padX, botY, cardW, botH, 36 * u, 'rgba(255,255,255,0.16)', u, '#10121a');
+          } else if (showRealHeatmap) {
+            drawRealHeatmapBox(ctx, state.github.contrib, padX, botY + 140 * u, cardW, 500 * u, tpl, PAL, u, enterP);
           } else {
             drawRoundRect(ctx, padX, botY, cardW, botH, 36 * u);
             ctx.fillStyle = '#12141e';
@@ -1985,6 +2082,8 @@
           const mediaY = winY + 94 * u, mediaH = 650 * u;
           if (ach.img) {
             drawAlignedImageInBox(ctx, ach, padX + 36 * u, mediaY, cardW - 72 * u, mediaH, 8 * u, PAL.a2, u, '#020805');
+          } else if (showRealHeatmap) {
+            drawRealHeatmapBox(ctx, state.github.contrib, padX + 36 * u, mediaY + 90 * u, cardW - 72 * u, 440 * u, tpl, PAL, u, enterP);
           } else {
             drawTechVector(ctx, cat, W / 2, mediaY + mediaH / 2, 480 * u, PAL.a1, PAL.a2, localT);
           }
@@ -2018,6 +2117,8 @@
           const boxY = 295 * u, boxH = 650 * u;
           if (ach.img) {
             drawAlignedImageInBox(ctx, ach, padX, boxY, cardW, boxH, 30 * u, PAL.a2, u, '#080912');
+          } else if (showRealHeatmap) {
+            drawRealHeatmapBox(ctx, state.github.contrib, padX, boxY + 95 * u, cardW, 450 * u, tpl, PAL, u, enterP);
           } else {
             drawTechVector(ctx, cat, W / 2, boxY + boxH / 2, 510 * u, PAL.a1, PAL.a2, localT);
           }
@@ -2047,7 +2148,7 @@
         }
       }
 
-      // ---------- 3. SUMMARY SLIDE (Swiss Poster Overlap FIXED!) ----------
+      // ---------- 3. SUMMARY SLIDE ----------
       else if (slide.type === 'summary') {
         const hdrSize = tpl === 'editorial' ? 54 * u : 66 * u;
         ctx.font = `900 ${hdrSize}px "${PAL.fontT}", sans-serif`;
@@ -2085,7 +2186,6 @@
           ctx.fillStyle = col;
           ctx.fill();
 
-          // Measure exact number width dynamically so Syne / JetBrains NEVER overlaps text!
           const numStr = i + 1 < 10 ? `0${i + 1}` : `${i + 1}`;
           const numFs = Math.min(30 * u, rowH * 0.26);
           ctx.font = `800 ${numFs}px "${PAL.fontT}", sans-serif`;
@@ -2116,21 +2216,26 @@
         });
       }
 
-      // ---------- 4. OUTRO SLIDE + DYNAMIC 2026 DEV DNA CARD ----------
+      // ---------- 4. OUTRO SLIDE (Heatmap + Dev DNA + Footer) ----------
       else if (slide.type === 'outro') {
         const s = easeOutBack(enterP);
         ctx.translate(W / 2, H / 2);
         ctx.scale(0.9 + 0.1 * s, 0.9 + 0.1 * s);
         ctx.translate(-W / 2, -H / 2);
 
-        if (state.github && state.github.avatarImg) {
-          drawCircularAvatar(ctx, state.github.avatarImg, W / 2, 450 * u, 140 * u, PAL.a1, u);
+        const hasContrib = Boolean(state.github && state.github.contrib);
+
+        if (hasContrib) {
+          // Mini 20-week GitHub Contribution Heatmap right on Outro Slide!
+          drawRealHeatmapBox(ctx, state.github.contrib, padX, 235 * u, W - padX * 2, 355 * u, tpl, PAL, u, enterP);
+        } else if (state.github && state.github.avatarImg) {
+          drawCircularAvatar(ctx, state.github.avatarImg, W / 2, 415 * u, 130 * u, PAL.a1, u);
         } else {
-          drawTechVector(ctx, 'trophy', W / 2, 460 * u, 380 * u, PAL.a1, PAL.a2, localT);
+          drawTechVector(ctx, 'trophy', W / 2, 420 * u, 360 * u, PAL.a1, PAL.a2, localT);
         }
 
         // Signature 2026 Dev DNA Card
-        const dnaX = padX, dnaY = 710 * u, dnaW = W - padX * 2, dnaH = 305 * u;
+        const dnaX = padX, dnaY = hasContrib ? 635 * u : 680 * u, dnaW = W - padX * 2, dnaH = 295 * u;
         drawRoundRect(ctx, dnaX, dnaY, dnaW, dnaH, tpl === 'editorial' ? 0 : 28 * u);
         ctx.fillStyle = PAL.card;
         ctx.fill();
@@ -2141,19 +2246,19 @@
         ctx.textAlign = 'center';
         ctx.font = `800 ${21 * u}px "${PAL.fontB}", sans-serif`;
         ctx.fillStyle = PAL.a2;
-        ctx.fillText(`🧬 2026 DEV DNA // ${dna.badge}`, W / 2, dnaY + 52 * u);
+        ctx.fillText(`🧬 2026 DEV DNA // ${dna.badge}`, W / 2, dnaY + 50 * u);
 
-        let dnaTitleFs = 50 * u;
+        let dnaTitleFs = 48 * u;
         ctx.font = `900 ${dnaTitleFs}px "${PAL.fontT}", sans-serif`;
-        while (ctx.measureText(dna.title).width > dnaW - 48 * u && dnaTitleFs > 28 * u) {
+        while (ctx.measureText(dna.title).width > dnaW - 48 * u && dnaTitleFs > 26 * u) {
           dnaTitleFs -= 3 * u;
           ctx.font = `900 ${dnaTitleFs}px "${PAL.fontT}", sans-serif`;
         }
         ctx.fillStyle = PAL.fg;
-        ctx.fillText(dna.title, W / 2, dnaY + 124 * u);
+        ctx.fillText(dna.title, W / 2, dnaY + 120 * u);
 
         const scoreVal = dna.grindScore === null ? 0 : dna.grindScore;
-        const sbW = 540 * u, sbH = 18 * u, sbX = W / 2 - sbW / 2, sbY = dnaY + 186 * u;
+        const sbW = 540 * u, sbH = 18 * u, sbX = W / 2 - sbW / 2, sbY = dnaY + 180 * u;
         drawRoundRect(ctx, sbX, sbY, sbW, sbH, 9 * u);
         ctx.fillStyle = tpl === 'editorial' ? 'rgba(17,17,17,0.14)' : 'rgba(255,255,255,0.14)';
         ctx.fill();
@@ -2163,31 +2268,32 @@
           ctx.fill();
         }
 
-        ctx.font = `800 ${23 * u}px "${PAL.fontB}", sans-serif`;
+        ctx.font = `800 ${22 * u}px "${PAL.fontB}", sans-serif`;
         ctx.fillStyle = PAL.a1;
         ctx.fillText(
           dna.grindScore === null ? 'ENTER ACHIEVEMENTS TO UNLOCK SCORE' : `${dna.tier} • GRIND INDEX: ${dna.grindScore} / 100`,
           W / 2,
-          dnaY + 246 * u
+          dnaY + 238 * u
         );
 
-        let fSize = 60 * u;
+        let fSize = 58 * u;
         ctx.font = `900 ${fSize}px "${PAL.fontT}", sans-serif`;
         let fLines = wrapLines(ctx, data.footer, W - padX * 2);
-        while (fLines.length > 2 && fSize > 36 * u) {
+        while (fLines.length > 2 && fSize > 34 * u) {
           fSize -= 3 * u;
           ctx.font = `900 ${fSize}px "${PAL.fontT}", sans-serif`;
           fLines = wrapLines(ctx, data.footer, W - padX * 2);
         }
+        const quoteY = dnaY + dnaH + 120 * u;
         fLines.forEach((ln, li) => {
           ctx.fillStyle = li === 0 ? PAL.fg : PAL.a1;
-          ctx.fillText(ln, W / 2, 1175 * u + li * fSize * 1.18);
+          ctx.fillText(ln, W / 2, quoteY + li * fSize * 1.18);
         });
 
         const bars = [PAL.a1, PAL.a2, PAL.a3, PAL.a1, PAL.a2];
         for (let b = 0; b < 5; b++) {
           const bh = (24 + Math.abs(Math.sin(t * 24 + b * 1.2)) * 52) * u;
-          drawRoundRect(ctx, W / 2 - 48 * u + b * 22 * u, 1465 * u - bh / 2, 12 * u, bh, 6 * u);
+          drawRoundRect(ctx, W / 2 - 48 * u + b * 22 * u, 1480 * u - bh / 2, 12 * u, bh, 6 * u);
           ctx.fillStyle = bars[b];
           ctx.fill();
         }
@@ -2195,7 +2301,7 @@
         if (data.handle) {
           ctx.font = `700 ${30 * u}px "${PAL.fontB}", sans-serif`;
           ctx.fillStyle = PAL.a2;
-          ctx.fillText(data.handle, W / 2, 1605 * u);
+          ctx.fillText(data.handle, W / 2, 1620 * u);
         }
         ctx.textAlign = 'left';
       }
@@ -2207,7 +2313,7 @@
       if (data.isPlaceholderMode) {
         ctx.fillStyle = tpl === 'editorial' ? 'rgba(17,17,17,0.55)' : 'rgba(255,255,255,0.45)';
         ctx.font = `700 ${20 * u}px "${PAL.fontB}", sans-serif`;
-        ctx.fillText('PREVIEW MODE — TYPE YOUR WINS OR FETCH GITHUB ABOVE', W / 2, H - 54 * u);
+        ctx.fillText('PREVIEW MODE — TYPE YOUR WINS OR CLICK "TRY SAMPLE"', W / 2, H - 54 * u);
       } else if (state.showWatermark) {
         ctx.fillStyle = tpl === 'editorial' ? 'rgba(17,17,17,0.45)' : 'rgba(255,255,255,0.36)';
         ctx.font = `700 ${19 * u}px "${PAL.fontB}", sans-serif`;
@@ -2408,7 +2514,7 @@
       sharedAudio.play().catch(() => {});
     }
 
-    // ---------- Instagram-Style Audio Waveform Trimmer Modal ----------
+    // ---------- Instagram-Style Audio Waveform Trimmer (Mouse + Explicit Mobile Touch!) ----------
     const trimModal = document.getElementById('trimModal');
     const trimWaveCanvas = document.getElementById('trimWaveCanvas');
     const trimCtx = trimWaveCanvas.getContext('2d');
@@ -2578,25 +2684,28 @@
       updateSelectedSongBanner();
     }
 
-    trimWaveCanvas.addEventListener('pointerdown', (e) => {
+    function getCanvasEventX(clientX) {
       const rect = trimWaveCanvas.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * trimWaveCanvas.width;
+      return ((clientX - rect.left) / rect.width) * trimWaveCanvas.width;
+    }
+
+    function startTrimDrag(clientX) {
+      const x = getCanvasEventX(clientX);
       const total = state.musicTotalDur || 30;
       const x1 = (state.musicTrimStart / total) * trimWaveCanvas.width;
       const x2 = (state.musicTrimEnd / total) * trimWaveCanvas.width;
 
-      trimWaveCanvas.setPointerCapture(e.pointerId);
       trimDragStartX = x;
       trimInitStart = state.musicTrimStart;
       trimInitEnd = state.musicTrimEnd;
 
-      if (Math.abs(x - x1) < 24) trimDragMode = 'left';
-      else if (Math.abs(x - x2) < 24) trimDragMode = 'right';
+      if (Math.abs(x - x1) < 28) trimDragMode = 'left';
+      else if (Math.abs(x - x2) < 28) trimDragMode = 'right';
       else if (x > x1 && x < x2) trimDragMode = 'window';
       else {
         const span = state.musicTrimEnd - state.musicTrimStart;
         const clickSec = (x / trimWaveCanvas.width) * total;
-        let ns = Math.max(0, Math.min(total - span, clickSec - span / 2));
+        const ns = Math.max(0, Math.min(total - span, clickSec - span / 2));
         state.musicTrimStart = Math.round(ns * 2) / 2;
         state.musicTrimEnd = Math.round((ns + span) * 2) / 2;
         updateTrimLabels();
@@ -2605,12 +2714,11 @@
         trimInitStart = state.musicTrimStart;
         trimInitEnd = state.musicTrimEnd;
       }
-    });
+    }
 
-    trimWaveCanvas.addEventListener('pointermove', (e) => {
+    function moveTrimDrag(clientX) {
       if (!trimDragMode) return;
-      const rect = trimWaveCanvas.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * trimWaveCanvas.width;
+      const x = getCanvasEventX(clientX);
       const total = state.musicTotalDur || 30;
       const deltaSec = ((x - trimDragStartX) / trimWaveCanvas.width) * total;
       const minLen = 3;
@@ -2626,11 +2734,38 @@
         state.musicTrimEnd = Math.round((ns + span) * 2) / 2;
       }
       updateTrimLabels();
-    });
+    }
 
-    trimWaveCanvas.addEventListener('pointerup', () => {
+    function endTrimDrag() {
       if (trimDragMode) { trimDragMode = null; playTrimmedSlice(); }
-    });
+    }
+
+    // Mouse Events
+    trimWaveCanvas.addEventListener('mousedown', (e) => startTrimDrag(e.clientX));
+    window.addEventListener('mousemove', (e) => { if (trimDragMode) moveTrimDrag(e.clientX); });
+    window.addEventListener('mouseup', endTrimDrag);
+
+    // Mobile Touch Events (touchstart, touchmove, touchend)
+    trimWaveCanvas.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        e.preventDefault();
+        startTrimDrag(e.touches[0].clientX);
+      }
+    }, { passive: false });
+
+    trimWaveCanvas.addEventListener('touchmove', (e) => {
+      if (trimDragMode && e.touches && e.touches.length > 0) {
+        e.preventDefault();
+        moveTrimDrag(e.touches[0].clientX);
+      }
+    }, { passive: false });
+
+    trimWaveCanvas.addEventListener('touchend', (e) => {
+      if (trimDragMode) {
+        e.preventDefault();
+        endTrimDrag();
+      }
+    }, { passive: false });
 
     trimStartRange.addEventListener('input', (e) => {
       state.musicTrimStart = Math.min(Number(e.target.value), state.musicTrimEnd - 3);
@@ -2699,7 +2834,7 @@
         document.getElementById('selCover').src = FALLBACK_COVER;
         document.getElementById('selTrimBadge').textContent = `✓ Uploaded Cut (${sliceStr})`;
         document.getElementById('selTitle').textContent = state.uploadedAudioFileName;
-        document.getElementById('selArtist').textContent = 'Custom Audio (100% Embedded in Video)';
+        document.getElementById('selArtist').textContent = 'Custom Audio (100% Embedded in MP4)';
         selectedBanner.classList.add('show');
       } else {
         selectedBanner.classList.remove('show');
@@ -2880,8 +3015,34 @@
       }
     });
 
-    // ---------- FULL Dynamic GitHub Fetch (Structured Points + Dynamic Merit Score!) ----------
+    // ---------- GitHub Integration + Real Annual Contribution Heatmap + 1-Click Sample ----------
     const ghProfileCard = document.getElementById('ghProfileCard');
+
+    function parseContributions(contribJson) {
+      if (!contribJson || !Array.isArray(contribJson.contributions)) return null;
+      const days = contribJson.contributions;
+      const annualCommits = (contribJson.total && typeof contribJson.total.lastYear === 'number')
+        ? contribJson.total.lastYear
+        : days.reduce((s, d) => s + (d.count || 0), 0);
+
+      let curStreak = 0, longestStreak = 0;
+      days.forEach((d) => {
+        if ((d.count || 0) > 0) {
+          curStreak += 1;
+          if (curStreak > longestStreak) longestStreak = curStreak;
+        } else {
+          curStreak = 0;
+        }
+      });
+
+      // Last 140 days = 20 weeks x 7 days
+      const last140 = days.slice(-140);
+      const padded = new Array(Math.max(0, 140 - last140.length)).fill(0).concat(
+        last140.map((d) => (typeof d.level === 'number' ? d.level : (d.count > 0 ? Math.min(4, Math.ceil(d.count / 3)) : 0)))
+      );
+
+      return { annualCommits, longestStreak, heatmapLevels: padded };
+    }
 
     function renderGhCardUI() {
       const gh = state.github;
@@ -2893,8 +3054,9 @@
       document.getElementById('ghDisplayName').textContent = gh.name || gh.login;
       document.getElementById('ghSubInfo').textContent = `@${gh.login} • Coding since ${gh.joinedYear}`;
       document.getElementById('ghReposVal').textContent = gh.repos;
+      document.getElementById('ghCommitsVal').textContent = gh.contrib ? gh.contrib.annualCommits.toLocaleString() : '—';
+      document.getElementById('ghStreakVal').textContent = gh.contrib ? `${gh.contrib.longestStreak}d` : '—';
       document.getElementById('ghStarsVal').textContent = gh.stars;
-      document.getElementById('ghFollowersVal').textContent = gh.followers;
       document.getElementById('ghLangVal').textContent = gh.langs[0] || 'CODE';
       document.getElementById('ghBestRepoName').textContent = gh.bestRepo
         ? `${gh.bestRepo.name} (★ ${gh.bestRepo.stargazers_count})`
@@ -2944,13 +3106,17 @@
         if (!uRes.ok) throw new Error('NOT_FOUND');
         const profile = await uRes.json();
 
-        const [rRes, eRes] = await Promise.all([
+        // Fetch repos, public events, and real annual contribution heatmap in parallel (silent fallback!)
+        const [rRes, eRes, cRes] = await Promise.all([
           fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`).catch(() => null),
-          fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=100`).catch(() => null)
+          fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=100`).catch(() => null),
+          fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(profile.login)}?y=last`).catch(() => null)
         ]);
 
-        const repos = (rRes && rRes.ok) ? await rRes.json() : [];
-        const events = (eRes && eRes.ok) ? await eRes.json() : [];
+        const repos = (rRes && rRes.ok) ? await rRes.json().catch(() => []) : [];
+        const events = (eRes && eRes.ok) ? await eRes.json().catch(() => []) : [];
+        const contribRaw = (cRes && cRes.ok) ? await cRes.json().catch(() => null) : null;
+        const contrib = parseContributions(contribRaw);
 
         const ownRepos = Array.isArray(repos) ? repos.filter((r) => !r.fork) : [];
         const repoPool = ownRepos.length > 0 ? ownRepos : (Array.isArray(repos) ? repos : []);
@@ -2996,7 +3162,8 @@
           langs: sortedLangs.length ? sortedLangs : ['CODE'],
           bestRepo,
           latestRepo: byRecent[0] || null,
-          joinedYear
+          joinedYear,
+          contrib
         };
 
         if (profile.avatar_url) {
@@ -3019,10 +3186,13 @@
           state.footer = `ONTO ${Number(yearNow) + 1}.`;
 
           const achList = [];
-          const s1 = [`${profile.public_repos} PUBLIC REPOSITORIES`];
-          if (reposThisYear > 0) s1.push(`${reposThisYear} REPOS ACTIVE IN ${yearNow}`);
-          if (createdThisYear > 0) s1.push(`${createdThisYear} NEW REPOS CREATED`);
-          achList.push(s1.join('\n'));
+          const s1 = [];
+          if (contrib) {
+            s1.push(`${contrib.annualCommits.toLocaleString()} ANNUAL COMMITS`);
+            s1.push(`${contrib.longestStreak}-DAY LONGEST STREAK`);
+          }
+          s1.push(`${profile.public_repos} PUBLIC REPOS (${reposThisYear} ACTIVE)`);
+          achList.push(s1.slice(0, 3).join('\n'));
 
           if (sortedLangEntries.length >= 2) {
             achList.push(sortedLangEntries.slice(0, 3).map(([l, cnt]) => `${l.toUpperCase()} — ${cnt} REPOS`).join('\n'));
@@ -3061,13 +3231,13 @@
           const impactPts = [];
           if (totalStars > 0) impactPts.push(`${totalStars}+ GITHUB STARS EARNED`);
           if (totalForks > 0) impactPts.push(`${totalForks}+ COMMUNITY FORKS`);
-          if (recentCommits > 0) impactPts.push(`${recentCommits}+ RECENT COMMITS PUSHED`);
+          if (recentCommits > 0) impactPts.push(`${recentCommits}+ RECENT PUSH COMMITS`);
           if (recentPRs > 0) impactPts.push(`${recentPRs} PULL REQUESTS OPENED`);
           if (impactPts.length > 0) achList.push(impactPts.slice(0, 3).join('\n'));
 
           const commPts = [];
           if (profile.followers > 0) commPts.push(`${profile.followers}+ GITHUB FOLLOWERS`);
-          if (profile.following > 0) commPts.push(`FOLLOWING ${profile.following} DEVS`);
+          if (createdThisYear > 0) commPts.push(`${createdThisYear} NEW REPOS IN ${yearNow}`);
           commPts.push(`CODING ON GITHUB SINCE ${joinedYear}`);
           achList.push(commPts.slice(0, 3).join('\n'));
 
@@ -3080,7 +3250,7 @@
         currentT = 0;
         isPlaying = true;
         playPauseBtn.textContent = '⏸';
-        if (!silentFromUrl) showToast(`Loaded ${state.achievements.length} point-formatted slides for @${profile.login}!`);
+        if (!silentFromUrl) showToast(`Loaded @${profile.login} + ${contrib ? contrib.annualCommits + ' annual commits!' : 'GitHub stats!'}`);
       } catch (err) {
         if (!silentFromUrl) {
           if (err.message === 'RATE_LIMIT') showToast('GitHub API rate limit hit — try again shortly!');
@@ -3095,6 +3265,51 @@
     document.getElementById('fetchGithubBtn').addEventListener('click', () => handleGithubFetch(false));
     document.getElementById('githubUserInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') handleGithubFetch(false);
+    });
+
+    // 1-Click "Try Sample" Profile Demo Button
+    document.getElementById('trySampleBtn').addEventListener('click', () => {
+      const sampleLevels = [];
+      for (let i = 0; i < 140; i++) {
+        const wave = Math.sin(i * 0.25) + Math.cos(i * 0.11);
+        sampleLevels.push(wave > 0.9 ? 4 : wave > 0.2 ? 3 : wave > -0.4 ? 2 : wave > -1.0 ? 1 : 0);
+      }
+
+      state.github = {
+        login: 'aarav_builds',
+        name: 'Aarav Sharma',
+        avatarUrl: FALLBACK_COVER,
+        avatarImg: null,
+        repos: 26,
+        activeThisYear: 14,
+        stars: 148,
+        followers: 310,
+        recentCommits: 42,
+        langs: ['TYPESCRIPT', 'PYTHON', 'DOCKER'],
+        bestRepo: { name: 'rag-agent-kit', stargazers_count: 96, language: 'TypeScript' },
+        latestRepo: { name: 'cloud-audit-cli', language: 'Python' },
+        joinedYear: 2022,
+        contrib: { annualCommits: 648, longestStreak: 24, heatmapLevels: sampleLevels }
+      };
+
+      state.eyebrow = '2026 TECH WRAPPED';
+      state.handle = '@AARAV_BUILDS';
+      state.title1 = 'QUIET GRIND.';
+      state.title2 = 'LOUD RESULTS.';
+      state.footer = 'BUILT IN SILENCE. ONTO 2027.';
+      state.achievements = [
+        { text: '648 ANNUAL COMMITS\n24-DAY LONGEST STREAK\n26 PUBLIC REPOS SHIPPED', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+        { text: 'TOP STACK: TYPESCRIPT & PYTHON\nBUILT 3 PRODUCTION AI AGENTS\nSERVED 18,000+ ACTIVE USERS', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+        { text: 'BEST PROJECT: RAG-AGENT-KIT\n★ 96 STARS • OPEN SOURCE\n148+ TOTAL GITHUB STARS', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+        { text: 'SECURITY HALL OF FAME 2026\nPATCHED LIVE PORTAL BUG\nPROTECTED 100,000+ STUDENTS', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
+        { text: 'AWS & AZURE CERTIFIED\nNATIONAL HACKATHON WINNER\nTOP 1% AMONG 50,000+ DEVS', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 }
+      ];
+      document.getElementById('githubUserInput').value = 'aarav_builds';
+      syncInputsFromState();
+      currentT = 0;
+      isPlaying = true;
+      playPauseBtn.textContent = '⏸';
+      showToast('Sample developer profile + 20-week heatmap loaded!');
     });
 
     const PRESETS = {
@@ -3225,7 +3440,7 @@
       if (syncMusicOn) sharedAudio.pause();
     });
 
-    // ---------- Shareable URL (Works 100% Natively on Netlify via URL Encoding!) ----------
+    // ---------- Shareable URL & Viral Caption ----------
     document.getElementById('shareLinkBtn').addEventListener('click', async () => {
       const payload = {
         tpl: state.template,
@@ -3265,8 +3480,219 @@
       }
     });
 
-    // ---------- Audio Mixer & High-Bitrate Export ----------
-    async function buildExportAudioStream(durationSec) {
+    // ---------- Offline Audio Buffer Builder (For WebCodecs AAC Encoding) ----------
+    async function renderOfflineAudioBuffer(durationSec) {
+      if (state.musicMode === 'none') return { buffer: null, note: '' };
+
+      const sampleRate = 44100;
+      const tStart = Math.max(0, state.musicTrimStart || 0);
+      const tEnd = Math.max(tStart + 2, state.musicTrimEnd || 30);
+      let sourceBuffer = null;
+      let note = '';
+
+      if (state.musicMode === 'upload' && state.uploadedAudioBuffer) {
+        sourceBuffer = state.uploadedAudioBuffer;
+      } else if (state.musicMode === 'itunes' && state.selectedItunesSong) {
+        try {
+          const resp = await fetch(state.selectedItunesSong.previewUrl, { mode: 'cors' });
+          const arr = await resp.arrayBuffer();
+          const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
+          sourceBuffer = await tmpCtx.decodeAudioData(arr);
+          tmpCtx.close().catch(() => {});
+        } catch {
+          return {
+            buffer: null,
+            note: 'iTunes CDN blocked embedding remote audio (CORS); exported crisp MP4! Use "Upload Full MP3" or "Synth Beat" to embed audio.'
+          };
+        }
+      }
+
+      const totalFrames = Math.ceil(durationSec * sampleRate);
+      const offlineCtx = new OfflineAudioContext(2, totalFrames, sampleRate);
+
+      if (sourceBuffer) {
+        const gain = offlineCtx.createGain();
+        gain.gain.value = 0.85;
+        gain.connect(offlineCtx.destination);
+        const src = offlineCtx.createBufferSource();
+        src.buffer = sourceBuffer;
+        src.loop = true;
+        src.loopStart = Math.min(tStart, Math.max(0, sourceBuffer.duration - 1));
+        src.loopEnd = Math.min(tEnd, sourceBuffer.duration);
+        src.connect(gain);
+        src.start(0, src.loopStart);
+        const rendered = await offlineCtx.startRendering();
+        return { buffer: rendered, note };
+      }
+
+      if (state.musicMode === 'synth') {
+        const master = offlineCtx.createGain();
+        master.gain.value = 0.24;
+        master.connect(offlineCtx.destination);
+        const bass = [55, 55, 65.41, 73.42, 65.41, 55, 82.41, 73.42];
+        const step = 0.5;
+        for (let tm = 0, i = 0; tm < durationSec; tm += step, i++) {
+          const osc = offlineCtx.createOscillator();
+          const g = offlineCtx.createGain();
+          const flt = offlineCtx.createBiquadFilter();
+          osc.type = i % 2 === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(bass[i % bass.length], tm);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(i % 4 === 0 ? 780 : 440, tm);
+          g.gain.setValueAtTime(0.001, tm);
+          g.gain.exponentialRampToValueAtTime(0.6, tm + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, tm + step * 0.9);
+          osc.connect(flt); flt.connect(g); g.connect(master);
+          osc.start(tm); osc.stop(tm + step);
+        }
+        const rendered = await offlineCtx.startRendering();
+        return { buffer: rendered, note: '' };
+      }
+
+      return { buffer: null, note: '' };
+    }
+
+    // ---------- Fast Offline MP4 Export (WebCodecs + mp4-muxer) ----------
+    async function exportWithWebCodecs(resW, resH, bitrate, durationMs, recCanvas, recCtx, fill, progressText, progressHeading) {
+      if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') {
+        throw new Error('WEBCODECS_UNSUPPORTED');
+      }
+
+      const fps = 30;
+      const vCodecs = resW >= 1080
+        ? ['avc1.64002a', 'avc1.4d002a', 'avc1.42002a', 'avc1.42001f']
+        : ['avc1.42001f', 'avc1.4d002a', 'avc1.64002a'];
+
+      let chosenVCodec = null;
+      for (const codec of vCodecs) {
+        try {
+          const sup = await VideoEncoder.isConfigSupported({
+            codec, width: resW, height: resH, bitrate, framerate: fps
+          });
+          if (sup && sup.supported) { chosenVCodec = codec; break; }
+        } catch {}
+      }
+      if (!chosenVCodec) throw new Error('NO_H264_ENCODER');
+
+      progressHeading.textContent = 'Fast Offline MP4 Render...';
+      progressText.textContent = 'Loading MP4 muxer...';
+
+      const { Muxer, ArrayBufferTarget } = await import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/+esm');
+
+      // Check AAC AudioEncoder support + render offline audio
+      const durationSec = durationMs / 1000;
+      const { buffer: audioBuf, note } = await renderOfflineAudioBuffer(durationSec);
+      let useAudioEncoder = false;
+      if (audioBuf && typeof AudioEncoder !== 'undefined' && typeof AudioData !== 'undefined') {
+        try {
+          const aSup = await AudioEncoder.isConfigSupported({
+            codec: 'mp4a.40.2', sampleRate: 44100, numberOfChannels: 2, bitrate: 128_000
+          });
+          if (aSup && aSup.supported) useAudioEncoder = true;
+        } catch {}
+      }
+
+      const target = new ArrayBufferTarget();
+      const muxer = new Muxer({
+        target,
+        video: { codec: 'avc', width: resW, height: resH },
+        audio: useAudioEncoder ? { codec: 'aac', numberOfChannels: 2, sampleRate: 44100 } : undefined,
+        fastStart: 'in-memory'
+      });
+
+      const videoEncoder = new VideoEncoder({
+        output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+        error: (e) => console.error('VideoEncoder error:', e)
+      });
+
+      videoEncoder.configure({
+        codec: chosenVCodec,
+        width: resW,
+        height: resH,
+        bitrate,
+        framerate: fps
+      });
+
+      let audioEncoder = null;
+      if (useAudioEncoder) {
+        audioEncoder = new AudioEncoder({
+          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+          error: (e) => console.error('AudioEncoder error:', e)
+        });
+        audioEncoder.configure({
+          codec: 'mp4a.40.2',
+          sampleRate: 44100,
+          numberOfChannels: 2,
+          bitrate: 128_000
+        });
+      }
+
+      const totalFrames = Math.round(durationSec * fps);
+      const frameDurUs = Math.round(1_000_000 / fps);
+
+      for (let f = 0; f < totalFrames; f++) {
+        const t = totalFrames > 1 ? f / (totalFrames - 1) : 1;
+        renderFrame(recCtx, resW, resH, t);
+
+        if (f % 4 === 0 || f === totalFrames - 1) {
+          renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, t);
+          const pct = Math.round((f / totalFrames) * 90);
+          fill.style.width = pct + '%';
+          progressText.textContent = `${pct}% — Offline rendering frame ${f + 1}/${totalFrames}`;
+          await new Promise((r) => setTimeout(r, 0));
+        }
+
+        const vFrame = new VideoFrame(recCanvas, {
+          timestamp: f * frameDurUs,
+          duration: frameDurUs
+        });
+        videoEncoder.encode(vFrame, { keyFrame: f % 60 === 0 });
+        vFrame.close();
+
+        while (videoEncoder.encodeQueueSize > 8) {
+          await new Promise((r) => setTimeout(r, 12));
+        }
+      }
+
+      if (audioEncoder && audioBuf) {
+        fill.style.width = '94%';
+        progressText.textContent = '94% — Encoding AAC audio track...';
+        const ch0 = audioBuf.getChannelData(0);
+        const ch1 = audioBuf.numberOfChannels > 1 ? audioBuf.getChannelData(1) : ch0;
+        const chunkSize = 1024;
+        for (let offset = 0; offset < ch0.length; offset += chunkSize) {
+          const len = Math.min(chunkSize, ch0.length - offset);
+          const planar = new Float32Array(len * 2);
+          planar.set(ch0.subarray(offset, offset + len), 0);
+          planar.set(ch1.subarray(offset, offset + len), len);
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate: 44100,
+            numberOfFrames: len,
+            numberOfChannels: 2,
+            timestamp: Math.round((offset / 44100) * 1_000_000),
+            data: planar
+          });
+          audioEncoder.encode(audioData);
+          audioData.close();
+        }
+        await audioEncoder.flush();
+        audioEncoder.close();
+      }
+
+      fill.style.width = '98%';
+      progressText.textContent = '98% — Finalizing MP4...';
+      await videoEncoder.flush();
+      videoEncoder.close();
+      muxer.finalize();
+
+      const blob = new Blob([target.buffer], { type: 'video/mp4' });
+      const fileName = `2026-tech-wrapped-${state.template}-${Math.round(durationSec)}s.mp4`;
+      return { blob, fileName, note };
+    }
+
+    // ---------- Fallback Real-Time MediaRecorder Export ----------
+    async function buildRealTimeAudioStream(durationSec) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (state.musicMode === 'none') return null;
 
@@ -3304,8 +3730,8 @@
           src.connect(dest);
           src.start(0, src.loopStart);
           return { audioCtx, stream: dest.stream, note: '' };
-        } catch (err) {
-          return { audioCtx: null, stream: null, note: 'iTunes CDN blocked direct audio embedding (CORS); exported crisp video! Use "Upload Full MP3" to embed music directly.' };
+        } catch {
+          return { audioCtx: null, stream: null, note: 'iTunes CDN blocked direct audio embedding (CORS); exported crisp video! Use "Upload Full MP3" or "Synth Beat" to embed audio.' };
         }
       }
 
@@ -3337,10 +3763,77 @@
       return null;
     }
 
-    document.getElementById('downloadVideoBtn').addEventListener('click', async () => {
-      if (isExporting) return;
+    function exportWithMediaRecorder(resW, resH, bitrate, durationMs, recCanvas, recCtx, fill, progressText, progressHeading) {
+      return new Promise(async (resolve) => {
+        progressHeading.textContent = 'Real-Time Fallback Recording...';
+        const audioObj = await buildRealTimeAudioStream(durationMs / 1000 + 0.5);
+        const videoStream = recCanvas.captureStream(30);
+        const combinedStream = (audioObj && audioObj.stream)
+          ? new MediaStream([...videoStream.getVideoTracks(), ...audioObj.stream.getAudioTracks()])
+          : videoStream;
+
+        const mimeCandidates = [
+          'video/mp4;codecs=avc1.640028,mp4a.40.2',
+          'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+          'video/mp4',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=h264',
+          'video/webm;codecs=vp8',
+          'video/webm'
+        ];
+        const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        const chunks = [];
+        const recorder = new MediaRecorder(
+          combinedStream,
+          mimeType ? { mimeType, videoBitsPerSecond: bitrate } : { videoBitsPerSecond: bitrate }
+        );
+
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = () => {
+          const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+          const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+          const fileName = `2026-tech-wrapped-${state.template}-${durationMs / 1000}s.${ext}`;
+          if (audioObj && audioObj.audioCtx) audioObj.audioCtx.close().catch(() => {});
+          resolve({ blob, fileName, note: (audioObj && audioObj.note) || '' });
+        };
+
+        renderFrame(recCtx, resW, resH, 0);
+        recorder.start(2000);
+        const startTime = performance.now();
+
+        function stepExport(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / durationMs);
+          renderFrame(recCtx, resW, resH, t);
+          renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, t);
+
+          const pct = Math.round(t * 100);
+          fill.style.width = pct + '%';
+          progressText.textContent = `${pct}% (${Math.round(elapsed / 1000)}s / ${durationMs / 1000}s) — MediaRecorder`;
+
+          if (elapsed < durationMs) requestAnimationFrame(stepExport);
+          else setTimeout(() => recorder.stop(), 220);
+        }
+        requestAnimationFrame(stepExport);
+      });
+    }
+
+    // ---------- Unified Render & Export Controller ----------
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 6000);
+    }
+
+    async function runVideoRender() {
       const hasAny = state.achievements.some((a) => a.text.trim().length > 0 || a.img) || state.github;
-      if (!hasAny && !confirm('No achievements added yet — export preview placeholder video?')) return;
+      if (!hasAny && !confirm('No achievements added yet — export preview placeholder video?')) return null;
 
       stopSyncedMusic();
       sharedAudio.pause();
@@ -3348,7 +3841,7 @@
 
       const [dims, bpsStr] = document.getElementById('resSelect').value.split('@');
       const [resW, resH] = dims.split('x').map(Number);
-      const bitrate = Number(bpsStr) || 18_000_000;
+      const bitrate = Number(bpsStr) || 14_000_000;
       const durationMs = getDurationMs();
 
       const recCanvas = document.createElement('canvas');
@@ -3361,85 +3854,91 @@
       const overlay = document.getElementById('progressOverlay');
       const fill = document.getElementById('progressFill');
       const progressText = document.getElementById('progressText');
+      const progressHeading = document.getElementById('progressHeading');
       const dlBtn = document.getElementById('downloadVideoBtn');
+      const shBtn = document.getElementById('shareVideoBtn');
 
       isExporting = true;
       dlBtn.disabled = true;
+      shBtn.disabled = true;
       overlay.classList.add('show');
       fill.style.width = '0%';
-      progressText.textContent = 'Preparing audio & canvas...';
 
-      const audioObj = await buildExportAudioStream(durationMs / 1000 + 0.5);
-      const videoStream = recCanvas.captureStream(30);
-      const combinedStream = (audioObj && audioObj.stream)
-        ? new MediaStream([...videoStream.getVideoTracks(), ...audioObj.stream.getAudioTracks()])
-        : videoStream;
-
-      const mimeCandidates = [
-        'video/mp4;codecs=avc1.640028,mp4a.40.2',
-        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-        'video/mp4',
-        'video/webm;codecs=vp9,opus',
-        'video/webm;codecs=vp9',
-        'video/webm;codecs=h264',
-        'video/webm;codecs=vp8',
-        'video/webm'
-      ];
-      const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
-      const chunks = [];
-      const recorder = new MediaRecorder(
-        combinedStream,
-        mimeType ? { mimeType, videoBitsPerSecond: bitrate } : { videoBitsPerSecond: bitrate }
-      );
-
-      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-
-      recorder.onstop = () => {
-        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
-        const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `2026-tech-wrapped-${state.template}-${durationMs / 1000}s.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-
-        if (audioObj && audioObj.audioCtx) audioObj.audioCtx.close().catch(() => {});
-        if (audioObj && audioObj.note) document.getElementById('exportNote').textContent = audioObj.note;
-
+      let result = null;
+      try {
+        result = await exportWithWebCodecs(resW, resH, bitrate, durationMs, recCanvas, recCtx, fill, progressText, progressHeading);
+      } catch (err) {
+        console.warn('WebCodecs unavailable/failed, falling back to MediaRecorder:', err);
+        result = await exportWithMediaRecorder(resW, resH, bitrate, durationMs, recCanvas, recCtx, fill, progressText, progressHeading);
+      } finally {
         isExporting = false;
         dlBtn.disabled = false;
+        shBtn.disabled = false;
         overlay.classList.remove('show');
         currentT = 0;
         isPlaying = true;
         playPauseBtn.textContent = '⏸';
-        showToast('Video downloaded! Copy caption or share link 🚀');
-      };
+      }
 
-      renderFrame(recCtx, resW, resH, 0);
-      recorder.start(2000);
-      const startTime = performance.now();
+      if (result) {
+        if (result.note) document.getElementById('exportNote').textContent = result.note;
+        lastExportedFile = new File([result.blob], result.fileName, { type: result.blob.type || 'video/mp4' });
+        lastExportSignature = getStateSignature();
+      }
+      return result;
+    }
 
-      function stepExport(now) {
-        const elapsed = now - startTime;
-        const t = Math.min(1, elapsed / durationMs);
+    document.getElementById('downloadVideoBtn').addEventListener('click', async () => {
+      if (isExporting) return;
+      const sig = getStateSignature();
+      if (lastExportedFile && lastExportSignature === sig) {
+        triggerBlobDownload(lastExportedFile, lastExportedFile.name);
+        showToast('Instant MP4 downloaded!');
+        return;
+      }
+      const res = await runVideoRender();
+      if (res) {
+        triggerBlobDownload(res.blob, res.fileName);
+        showToast('MP4 exported & downloaded! 🚀');
+      }
+    });
 
-        renderFrame(recCtx, resW, resH, t);
-        renderFrame(previewCtx, previewCanvas.width, previewCanvas.height, t);
+    // Web Share API ("Share Video" button with Mobile Gesture-Safe + Desktop Fallback)
+    document.getElementById('shareVideoBtn').addEventListener('click', async () => {
+      if (isExporting) return;
+      const sig = getStateSignature();
+      const shBtn = document.getElementById('shareVideoBtn');
 
-        const pct = Math.round(t * 100);
-        fill.style.width = pct + '%';
-        progressText.textContent = `${pct}% (${Math.round(elapsed / 1000)}s / ${durationMs / 1000}s) — ${resW}×${resH}`;
+      if (!lastExportedFile || lastExportSignature !== sig) {
+        const res = await runVideoRender();
+        if (!res) return;
+      }
 
-        if (elapsed < durationMs) {
-          requestAnimationFrame(stepExport);
-        } else {
-          setTimeout(() => recorder.stop(), 220);
+      const fileToShare = lastExportedFile;
+      if (navigator.canShare && navigator.canShare({ files: [fileToShare] })) {
+        try {
+          await navigator.share({
+            files: [fileToShare],
+            title: 'My 2026 Tech Wrapped',
+            text: 'Check out my 2026 Tech Wrapped made with WrapStack Pro!'
+          });
+          shBtn.textContent = '📤 Share Video';
+          showToast('Shared successfully!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          // If async encode expired user-gesture on iOS/Android, prompt instant 1-tap share!
+          if (err && err.name === 'NotAllowedError') {
+            shBtn.textContent = '📤 Tap Again to Share!';
+            showToast('Video ready! Tap "Tap Again to Share!" to open share sheet.');
+            return;
+          }
         }
       }
-      requestAnimationFrame(stepExport);
+
+      // Desktop / unsupported browser fallback: download directly
+      triggerBlobDownload(fileToShare, fileToShare.name);
+      showToast('Desktop browser detected — downloaded MP4 ready to post!');
     });
 
     document.getElementById('downloadPngBtn').addEventListener('click', async () => {
@@ -3491,6 +3990,8 @@
     document.getElementById('clearBtn').addEventListener('click', () => {
       state.eyebrow = ''; state.handle = ''; state.title1 = ''; state.title2 = ''; state.footer = '';
       state.github = null;
+      lastExportedFile = null;
+      document.getElementById('shareVideoBtn').textContent = '📤 Share Video';
       state.achievements = [
         { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
         { text: '', img: null, imgName: '', fit: 'cover', zoom: 1, panX: 0, panY: 0 },
